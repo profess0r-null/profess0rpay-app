@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:background="@drawable/bg_bottom_sheet" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="10dp" android:paddingBottom="22dp">
+
+    <!-- Drag handle -->
+    <View android:layout_width="38dp" android:layout_height="4dp" android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="14dp" android:background="#D5DCE6" />
+
+    <!-- Header -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Payment details" android:fontFamily="@font/poppins_semibold" android:textSize="16sp" android:textColor="#111827" />
+        <ImageButton android:id="@+id/btn_sheet_close" android:layout_width="34dp" android:layout_height="34dp"
+            android:src="@drawable/ic_close" android:padding="9dp" android:scaleType="fitCenter"
+            android:background="@drawable/home_tab_container" app:tint="#64748B" android:contentDescription="Close" />
+    </LinearLayout>
+
+    <!-- Amount + Status Pill -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/tv_sheet_amount" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:fontFamily="@font/poppins_semibold" android:textSize="26sp" android:textColor="#111827" android:maxLines="1" />
+        <TextView android:id="@+id/tv_sheet_status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingStart="11dp" android:paddingEnd="11dp" android:paddingTop="4dp" android:paddingBottom="4dp"
+            android:fontFamily="@font/poppins_semibold" android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Structured Meta Card -->
+    <LinearLayout android:id="@+id/layout_sheet_meta" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="14dp" android:orientation="vertical" android:background="@drawable/home_tab_container"
+        android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="4dp" android:paddingBottom="4dp">
+
+        <LinearLayout android:id="@+id/row_sender" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="9dp" android:paddingBottom="9dp" android:gravity="center_vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sender" android:fontFamily="@font/poppins_medium" android:textSize="12sp" android:textColor="#64748B" />
+            <TextView android:id="@+id/tv_sheet_sender" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:fontFamily="@font/poppins_semibold" android:textSize="12.5sp" android:textColor="#111827" android:textIsSelectable="true" />
+        </LinearLayout>
+        <View android:id="@+id/div_trx" android:layout_width="match_parent" android:layout_height="1dp" android:background="#E5EAF2" />
+        <LinearLayout android:id="@+id/row_trx" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="9dp" android:paddingBottom="9dp" android:gravity="center_vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Transaction ID" android:fontFamily="@font/poppins_medium" android:textSize="12sp" android:textColor="#64748B" />
+            <TextView android:id="@+id/tv_sheet_trx" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:fontFamily="@font/poppins_semibold" android:textSize="12.5sp" android:textColor="#111827" android:textIsSelectable="true" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E5EAF2" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="9dp" android:paddingBottom="9dp" android:gravity="center_vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Received on" android:fontFamily="@font/poppins_medium" android:textSize="12sp" android:textColor="#64748B" />
+            <TextView android:id="@+id/tv_sheet_sim" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:fontFamily="@font/poppins_semibold" android:textSize="12.5sp" android:textColor="#111827" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E5EAF2" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="9dp" android:paddingBottom="9dp" android:gravity="center_vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Time" android:fontFamily="@font/poppins_medium" android:textSize="12sp" android:textColor="#64748B" />
+            <TextView android:id="@+id/tv_sheet_time" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:fontFamily="@font/poppins_medium" android:textSize="12sp" android:textColor="#334155" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Optional Error / Reason Note -->
+    <TextView android:id="@+id/tv_sheet_reason" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:padding="10dp" android:visibility="gone"
+        android:fontFamily="@font/poppins_medium" android:textSize="11.5sp" android:textColor="#B91C1C" />
+
+    <!-- Original SMS Section -->
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:layout_marginBottom="6dp"
+        android:text="Original message" android:fontFamily="@font/poppins_semibold" android:textSize="11.5sp" android:textColor="#64748B" />
+    <TextView android:id="@+id/tv_sheet_message" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/home_tab_container" android:padding="12dp"
+        android:fontFamily="@font/poppins_medium" android:textSize="12sp" android:textColor="#334155"
+        android:lineSpacingMultiplier="1.35" android:textIsSelectable="true" />
+
+    <!-- Action Buttons Row -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_sheet_copy_trx"
+            android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_marginEnd="8dp"
+            android:text="Copy TrxID" android:textAllCaps="false" android:letterSpacing="0"
+            android:fontFamily="@font/poppins_semibold" android:textSize="12.5sp" android:textColor="#1D4ED8"
+            android:insetTop="0dp" android:insetBottom="0dp" android:elevation="0dp" android:stateListAnimator="@null"
+            app:backgroundTint="#EBF2FF" app:cornerRadius="12dp" app:strokeWidth="1dp" app:strokeColor="#D0E2FF" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btn_sheet_copy_msg"
+            android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+            android:text="Copy SMS" android:textAllCaps="false" android:letterSpacing="0"
+            android:fontFamily="@font/poppins_semibold" android:textSize="12.5sp" android:textColor="#334155"
+            android:insetTop="0dp" android:insetBottom="0dp" android:elevation="0dp" android:stateListAnimator="@null"
+            app:backgroundTint="#F1F5F9" app:cornerRadius="12dp" app:strokeWidth="1dp" app:strokeColor="#E2E8F0" />
+    </LinearLayout>
+
+    <!-- Optional Sync History CTA -->
+    <com.google.android.material.button.MaterialButton android:id="@+id/btn_sheet_sync_history"
+        android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="10dp" android:visibility="gone"
+        android:text="Open sync history" android:textAllCaps="false" android:letterSpacing="0"
+        android:fontFamily="@font/poppins_semibold" android:textSize="13sp" android:textColor="#FFFFFF"
+        android:insetTop="0dp" android:insetBottom="0dp" android:elevation="0dp" android:stateListAnimator="@null"
+        app:backgroundTint="#2563EB" app:cornerRadius="12dp" app:strokeWidth="0dp" />
+
+</LinearLayout>

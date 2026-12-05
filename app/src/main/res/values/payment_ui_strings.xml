@@ -1,0 +1,31 @@
+<resources>
+    <string name="payment_tab">Payments</string><string name="payment_filter_review">Needs review</string>
+    <string name="payment_filter_completed">Completed</string><string name="payment_filter_canceled">Canceled</string>
+    <string name="payment_status_refunded">Refunded</string><string name="payment_status_initiated">Initiated</string>
+    <string name="payment_status_unknown">Unknown</string><string name="payment_search_hint">Search TrxID or reference</string>
+    <string name="payment_list_caption">%1$s · %2$s</string>
+    <plurals name="payment_list_results"><item quantity="one">%d payment</item><item quantity="other">%d payments</item></plurals>
+    <plurals name="payment_badge_review">
+        <item quantity="one">%d payment needs review</item>
+        <item quantity="other">%d payments need review</item>
+    </plurals>
+    <string name="payment_list_stale">Connection unavailable · Last updated %1$s</string>
+    <string name="payment_list_no_matches">No payments match your search.</string>
+    <string name="payment_list_empty_pending">You’re all caught up. No payments need review.</string>
+    <string name="payment_list_empty">No payments in this category.</string>
+    <string name="payment_list_page">%1$d of %2$d</string><string name="payment_retry">Retry</string>
+    <string name="payment_detail_back">Back</string><string name="payment_gateway">Payment gateway</string>
+    <string name="payment_reference">Payment reference</string><string name="payment_sender">Sender</string>
+    <string name="payment_trx">Transaction ID</string><string name="payment_time">Created</string>
+    <string name="payment_matching_sms">Matching SMS</string><string name="payment_received_today">Today received</string>
+    <string name="payment_amount_unavailable">—</string><string name="payment_zero_today">0.00 BDT</string>
+    <string name="payment_count_accessibility">Needs review: %d payments</string><string name="payment_sync_messages">SMS messages</string>
+    <string name="payment_waiting_to_sync">Waiting to sync</string><string name="payment_sms_device">SMS &amp; device sync</string>
+    <string name="payment_open_android_settings">Open Android settings</string><string name="payment_no_sync_data">No sync data yet</string>
+    <string name="payment_sync_analytics">Sync analytics</string>
+    <string name="payment_waiting_short">Waiting\nto sync</string>
+    <string name="payment_sync_service_notification">Sync service notification</string>
+    <string name="payment_forwarded_notifications">Read wallet app notifications</string>
+    <string name="payment_alert_registration_ready">On · This phone is registered</string>
+    <string name="payment_alert_registration_off">Off · This phone receives no payment alerts</string>
+</resources>

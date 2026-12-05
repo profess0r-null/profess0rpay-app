@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nav_active_label">#1D4ED8</color>
+    <color name="nav_inactive_label">#515D70</color>
+    <color name="nav_active_pill">#EFF6FF</color>
+    <color name="nav_ripple">#1F2563EB</color>
+    <color name="nav_separator">#E2E8F0</color>
+    <color name="nav_badge_fill">#FFDE91</color>
+    <color name="nav_badge_label">#523307</color>
+    <color name="system_navigation_bar">#000000</color>
+    <dimen name="nav_badge_offset">3dp</dimen>
+
+    <style name="Ref.NavText.Active" parent="Ref.NavText">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+    </style>
+
+    <style name="Widget.Profess0rPay.NavIndicator" parent="">
+        <item name="android:width">48dp</item>
+        <item name="android:height">34dp</item>
+        <item name="marginHorizontal">4dp</item>
+        <item name="android:color">@color/nav_active_pill</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Profess0rPay.NavIndicator</item>
+    </style>
+
+    <style name="ShapeAppearance.Profess0rPay.NavIndicator" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>

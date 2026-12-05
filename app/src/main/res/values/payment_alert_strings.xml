@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="payment_alerts_channel">Payment notifications</string>
+    <string name="payment_alerts_description">Alerts when website payments complete or need review</string>
+    <string name="payment_alerts_amount">Show amount in alerts</string>
+    <string name="payment_alerts_amount_hint">Visible on the lock screen</string>
+    <string name="payment_alerts_blocked">Allow notifications in Android settings</string>
+    <string name="payment_alerts_pair">Scan a fresh device QR to enable alerts</string>
+    <string name="payment_alerts_forbidden">This device can no longer view brand payments</string>
+    <string name="payment_alerts_syncing">Connecting payment notifications…</string>
+    <string name="payment_alerts_retry">Registration pending. Retrying when connected.</string>
+    <string name="payment_alert_pending">Payment needs review</string>
+    <string name="payment_alert_received">Payment received</string>
+    <string name="payment_alert_open">Tap to view payment details</string>
+    <string name="payment_alert_details">Payment details</string>
+    <string name="payment_alert_status">Status: %1$s</string>
+    <string name="payment_alert_test">Test payment notification</string>
+    <string name="payment_alert_test_body">Profess0rPay push notifications are working.</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginTop="10dp" android:orientation="horizontal" android:baselineAligned="false">
+    <LinearLayout android:id="@+id/btn_pending_payments" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="match_parent" android:minHeight="76dp" android:paddingStart="14dp" android:paddingEnd="12dp"
+        android:paddingTop="11dp" android:paddingBottom="11dp" android:layout_marginEnd="8dp"
+        android:background="@drawable/ref_card" android:foreground="?attr/selectableItemBackground"
+        android:clickable="true" android:focusable="true" android:orientation="vertical" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/payment_filter_review" android:textSize="11.5sp" android:textColor="#64748B"
+                android:fontFamily="@font/poppins_medium" android:maxLines="1" android:ellipsize="end" />
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron_right"
+                android:alpha="0.55" android:importantForAccessibility="no" />
+        </LinearLayout>
+        <TextView android:id="@+id/home_review_count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="0" android:textSize="22sp" android:textColor="#2563EB"
+            android:fontFamily="@font/poppins_semibold" android:includeFontPadding="false" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+        android:minHeight="76dp" android:paddingStart="14dp" android:paddingEnd="14dp"
+        android:paddingTop="11dp" android:paddingBottom="11dp" android:background="@drawable/ref_card"
+        android:orientation="vertical" android:gravity="center_vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/payment_received_today" android:textSize="11.5sp" android:textColor="#64748B"
+            android:fontFamily="@font/poppins_medium" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/home_today_received" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="0.00 BDT" android:textSize="17sp" android:textColor="#0F172A"
+            android:fontFamily="@font/poppins_semibold" android:includeFontPadding="false" android:maxLines="2" android:ellipsize="end" />
+    </LinearLayout>
+</LinearLayout>

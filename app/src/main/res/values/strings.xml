@@ -1,0 +1,61 @@
+<resources>
+    <string name="app_name">Profess0rPay</string>
+    <string name="app_tagline">Secure MFS &amp; SMS Automation Companion</string>
+    
+    <!-- Onboarding & Auth -->
+    <string name="get_started_title">Get Started</string>
+    <string name="get_started_desc">Set up Profess0rPay to securely archive and sync your enterprise messages in real-time.</string>
+    <string name="btn_continue">Continue</string>
+    <string name="privacy_agreement_text">By continuing you agree to our Privacy Policy</string>
+    
+    <!-- Permissions -->
+    <string name="we_need_access_title">We Need Access</string>
+    <string name="we_need_access_desc">Profess0rPay Enterprise Companion requires access to your SMS messages to securely archive and sync business transaction messages for your organization\'s CRM and payment gateways.\n\nWe process only pre-approved, system-generated messages from whitelisted business senders (bKash, Nagad, Rocket, Upay). All data is transmitted securely via TLS encryption. Personal SMS, OTPs, and private chats are never accessed or stored.\n\nAccess is required for automated enterprise payment verification.</string>
+    <string name="i_understand_privacy">I understand and agree to Privacy Policy</string>
+    <string name="btn_give_permissions">Give Permissions</string>
+    <string name="secure_private_trusted">Secure. Private. Trusted.</string>
+    
+    <!-- Login -->
+    <string name="login_title">Login your account</string>
+    <string name="login_subtitle">Welcome back, Sign in to connect with your portal</string>
+    <string name="label_payment_panel_url">Payment Panel URL</string>
+    <string name="hint_payment_panel_url">https://pay.yourdomain.com</string>
+    <string name="label_one_time_password">One Time Password / Pairing Key</string>
+    <string name="hint_one_time_password">Enter Pairing Key from Admin Panel</string>
+    <string name="btn_login">Login</string>
+    <string name="or_divider">OR</string>
+    <string name="btn_login_qr">Or log in with QR code</string>
+    
+    <!-- Dashboard Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_senders">Senders</string>
+    <string name="nav_analytic">Sync stats</string>
+    <string name="nav_setting">Settings</string>
+    
+    <!-- Senders -->
+    <string name="update_senders_title">Update Senders</string>
+    <string name="update_senders_desc">Note: Disabling a sender will ignore its incoming transactions.</string>
+    <string name="sender_add">Add sender</string>
+    <string name="sender_add_confirm">Add</string>
+    <string name="sender_name_hint">Sender name or number</string>
+    <string name="sender_name_example">e.g. NAGAD, bKash</string>
+    <string name="sender_name_help">Enter it as it appears on the SMS.</string>
+    <string name="sender_name_required">Enter the sender name or number.</string>
+    <string name="sender_name_duplicate">This sender is already in your list.</string>
+    <string name="sender_enabled_description">Eligible payment messages from this sender can sync.</string>
+    <string name="sender_disabled_description">New messages from this sender are ignored.</string>
+    
+    <!-- Analytics -->
+    <string name="summary_title">Summary</string>
+    <string name="label_stored">Stored</string>
+    <string name="label_used">Used</string>
+    <string name="label_error">Error</string>
+    
+    <!-- Settings -->
+    <string name="setting_service_status">Service Status</string>
+    <string name="setting_sms_permission">SMS Permission</string>
+    <string name="setting_notification_listener">App Notification Listener</string>
+    <string name="setting_battery_optimization">Battery Optimization (Keep Alive)</string>
+    <string name="setting_delete_sms">Delete SMS Data</string>
+    <string name="setting_logout">Logout</string>
+</resources>

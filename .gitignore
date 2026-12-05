@@ -1,0 +1,40 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Signing keys & secrets
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+signing.properties
+.env
+.env.*
+google-services.json
+app/google-services.json
+
+# Local configuration
+local.properties
+
+# Gradle & Build outputs
+.gradle/
+build/
+app/build/
+.externalNativeBuild/
+.cxx/
+captures/
+output.json
+
+# Android Studio / IntelliJ IDEA
+*.iml
+.idea/
+.navigation/
+
+# OS & Temp files
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.tmp

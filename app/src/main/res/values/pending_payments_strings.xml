@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pending_payments">Pending Payments</string>
+    <string name="pending_payments_count">Pending Payments (%1$d)</string>
+    <string name="pending_payments_back">Back to Home</string>
+    <string name="pending_payments_reload">Refresh</string>
+    <string name="pending_payments_load_failed">Couldn’t load payments. Check your connection and refresh.</string>
+    <string name="pending_payments_scan">Scan device QR</string>
+    <string name="pending_payments_previous">Previous</string>
+    <string name="pending_payments_next">Next</string>
+    <string name="pending_payments_brand_count">%1$s · %2$s</string>
+    <string name="pending_payments_row">%1$s · %2$s</string>
+    <plurals name="pending_payments_total">
+        <item quantity="one">%d pending payment</item>
+        <item quantity="other">%d pending payments</item>
+    </plurals>
+    <string name="pending_payments_details">Gateway: %1$s\nReference: %2$s\nSender: %3$s\nTrxID: %4$s\nTime: %5$s</string>
+    <string name="pending_payments_matching_sms">\n\nMatching SMS\n%1$s</string>
+    <string name="pending_payments_approve">Approve</string>
+    <string name="pending_payments_reject">Reject</string>
+    <string name="pending_payments_confirm_approve">Approve this payment?</string>
+    <string name="pending_payments_confirm_reject">Reject this payment?</string>
+    <string name="pending_payments_confirm_detail">%1$s · Ref %2$s</string>
+    <string name="pending_payments_approved">Payment approved.</string>
+    <string name="pending_payments_rejected">Payment rejected.</string>
+    <string name="pending_payments_decision_failed">Couldn’t confirm the update. Check the refreshed payment list.</string>
+</resources>

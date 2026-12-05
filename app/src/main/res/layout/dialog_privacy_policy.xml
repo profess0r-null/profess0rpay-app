@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_bottom_sheet"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="22dp">
+
+    <View
+        android:layout_width="38dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="#CBD5E1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:src="@drawable/pp_favicon"
+            android:contentDescription="Profess0rPay" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Privacy Policy"
+                android:textSize="18sp"
+                android:textColor="#0F172A"
+                android:fontFamily="@font/poppins_semibold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Profess0rPay Companion • Self-Hosted"
+                android:textSize="12sp"
+                android:textColor="#64748B"
+                android:fontFamily="@font/poppins_regular" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_close_policy"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_onboard_card"
+            android:src="@drawable/ic_close"
+            android:padding="8dp"
+            app:tint="#475569"
+            android:contentDescription="Close" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_onboard_card"
+                android:padding="13dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1. What This App Accesses"
+                    android:textSize="13.5sp"
+                    android:textColor="#0F172A"
+                    android:fontFamily="@font/poppins_semibold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Only incoming payment confirmation SMS from 21 whitelisted official MFS &amp; Bank senders (bKash, Nagad, Rocket, Upay, Pathao Pay, City Bank, BRAC Bank, DBBL, etc.) are processed for payment verification."
+                    android:textSize="12.5sp"
+                    android:textColor="#475569"
+                    android:lineSpacingMultiplier="1.2"
+                    android:fontFamily="@font/poppins_regular" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_onboard_card"
+                android:padding="13dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2. What Is Never Collected"
+                    android:textSize="13.5sp"
+                    android:textColor="#0F172A"
+                    android:fontFamily="@font/poppins_semibold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Personal SMS, OTP codes, outgoing payment alerts, contacts, photos, call logs, and location are strictly ignored and never uploaded to any server."
+                    android:textSize="12.5sp"
+                    android:textColor="#475569"
+                    android:lineSpacingMultiplier="1.2"
+                    android:fontFamily="@font/poppins_regular" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_onboard_card"
+                android:padding="13dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="3. Direct HTTPS Sync &amp; Security"
+                    android:textSize="13.5sp"
+                    android:textColor="#0F172A"
+                    android:fontFamily="@font/poppins_semibold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Matched payment records are sent over encrypted HTTPS directly to the self-hosted Profess0rPay portal you pair with. This app contains zero ads, zero third-party analytics, and zero external data sharing."
+                    android:textSize="12.5sp"
+                    android:textColor="#475569"
+                    android:lineSpacingMultiplier="1.2"
+                    android:fontFamily="@font/poppins_regular" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_onboard_card"
+                android:padding="13dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="4. Full Control &amp; Disconnect"
+                    android:textSize="13.5sp"
+                    android:textColor="#0F172A"
+                    android:fontFamily="@font/poppins_semibold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="You can pause syncing, customize allowed senders, clear local history, or disconnect your device at any time from Settings or your Profess0rPay Admin Panel."
+                    android:textSize="12.5sp"
+                    android:textColor="#475569"
+                    android:lineSpacingMultiplier="1.2"
+                    android:fontFamily="@font/poppins_regular" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_got_it"
+        style="@style/Widget.Profess0rPay.Button"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:text="Got It"
+        android:textSize="14.5sp"
+        android:fontFamily="@font/poppins_medium"
+        app:cornerRadius="12dp"
+        android:elevation="0dp"
+        android:stateListAnimator="@null" />
+</LinearLayout>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="payment_review_bg">#FFF2CC</color><color name="payment_review_ink">#714B0C</color>
+    <color name="payment_completed_bg">#E3F5EB</color><color name="payment_completed_ink">#145738</color>
+    <color name="payment_canceled_bg">#FCE7E7</color><color name="payment_canceled_ink">#952A36</color>
+    <style name="PaymentUi" />
+    <style name="PaymentUi.Title">
+        <item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">22sp</item><item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+    </style>
+    <style name="PaymentUi.Label">
+        <item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item><item name="android:textColor">@color/text_secondary</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+    </style>
+    <style name="PaymentUi.Value">
+        <item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_primary</item><item name="android:textSize">15sp</item>
+        <item name="android:paddingBottom">6dp</item>
+    </style>
+    <style name="PaymentUi.Status">
+        <item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">9dp</item><item name="android:paddingEnd">9dp</item>
+        <item name="android:paddingTop">5dp</item><item name="android:paddingBottom">5dp</item>
+        <item name="android:textSize">11sp</item><item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:background">@drawable/payment_status_pill</item>
+    </style>
+    <style name="PaymentUi.Card">
+        <item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item>
+        <item name="android:padding">16dp</item><item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/ref_card</item>
+    </style>
+    <style name="PaymentUi.TextButton" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:layout_width">wrap_content</item><item name="android:layout_height">48dp</item>
+    </style>
+</resources>

@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <application android:name=".Profess0rPayApp" android:allowBackup="false" android:icon="@mipmap/professor_launcher" android:label="@string/app_name" android:roundIcon="@mipmap/professor_launcher" android:supportsRtl="true" android:theme="@style/Theme.Profess0rPay" android:usesCleartextTraffic="false" tools:targetApi="34">
+
+        
+        <activity android:name=".activity.SplashActivity" android:exported="true" android:screenOrientation="portrait" android:theme="@style/Theme.Profess0rPay.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        
+        <activity android:name=".activity.GetStartedActivity" android:exported="false" android:screenOrientation="portrait" />
+
+        <activity android:name=".activity.PermissionsActivity" android:exported="false" android:screenOrientation="portrait" />
+
+        <activity android:name=".activity.LoginActivity" android:exported="false" android:screenOrientation="portrait" />
+
+        <activity android:name=".activity.QrScanActivity" android:exported="false" android:screenOrientation="portrait" />
+
+        
+        <activity android:name=".activity.MainActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".activity.PendingPaymentsActivity" android:exported="false" />
+        <service android:name=".service.PaymentAlertService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false" />
+
+        
+        <service android:name=".service.Profess0rPayService" android:enabled="true" android:exported="false" android:foregroundServiceType="dataSync" />
+        <service android:name="androidx.work.impl.foreground.SystemForegroundService" android:foregroundServiceType="dataSync" tools:node="merge" />
+
+        
+        <service android:name=".service.MfsNotificationListenerService" android:label="@string/app_name" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        
+        <receiver android:name=".receiver.SmsBroadcastReceiver" android:enabled="true" android:exported="true" android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        
+        <receiver android:name=".receiver.BootCompletedReceiver" android:enabled="true" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <activity android:name=".activity.SyncHistoryActivity" android:exported="false" />
+        <activity android:name=".activity.SetupCheckActivity" android:exported="false" />
+    </application>
+</manifest>
