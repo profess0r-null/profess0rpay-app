@@ -602,9 +602,9 @@
                 android:id="@+id/layout_empty"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:gravity="top|center_horizontal"
+                android:gravity="center"
                 android:orientation="vertical"
-                android:paddingTop="4dp"
+                android:paddingBottom="16dp"
                 android:visibility="gone">
 
                 <LinearLayout
@@ -613,7 +613,8 @@
                     android:background="@drawable/ref_card"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="24dp">
 
                     <ImageView
                         android:layout_width="56dp"
