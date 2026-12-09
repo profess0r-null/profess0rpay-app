@@ -1,61 +1,649 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:background="@color/background">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/ref_card" android:padding="16dp">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                <TextView android:id="@+id/tv_greeting" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Good day," android:textSize="12sp" android:textColor="@color/text_secondary" android:fontFamily="@font/poppins_medium"/>
-                <TextView android:id="@+id/tv_shop_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Admin" android:textSize="18sp" android:textColor="@color/text_primary" android:fontFamily="@font/poppins_semibold" android:maxLines="1" android:ellipsize="end"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Header card -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/ref_card"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <FrameLayout
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_update_icon_circle"
+                android:clipToOutline="true">
+
+                <TextView
+                    android:id="@+id/tv_avatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:text="P"
+                    android:textColor="@color/primary"
+                    android:textSize="17sp" />
+
+                <ImageView
+                    android:id="@+id/iv_avatar_logo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#FFFFFF"
+                    android:importantForAccessibility="no"
+                    android:padding="4dp"
+                    android:scaleType="centerInside"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_greeting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Good day,"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tv_shop_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:maxLines="1"
+                    android:text="Admin"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp" />
             </LinearLayout>
-            <com.google.android.material.button.MaterialButton android:id="@+id/btn_sync" style="@style/Widget.Profess0rPay.Button"
-                android:layout_width="wrap_content" android:layout_height="48dp" android:minWidth="80dp" android:minHeight="48dp"
-                android:text="Sync" android:textSize="14sp" android:textAllCaps="false" android:letterSpacing="0" android:maxLines="1"
-                android:fontFamily="@font/poppins_medium" android:textColor="#FFFFFF" android:gravity="center"
-                android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="0dp" android:paddingBottom="0dp"
-                android:insetTop="9dp" android:insetBottom="9dp" android:insetLeft="0dp" android:insetRight="0dp"
-                android:elevation="0dp" android:stateListAnimator="@null"
-                app:backgroundTint="#2563EB" app:cornerRadius="15dp" app:strokeWidth="0dp"
-                app:icon="@drawable/ic_home_sync" app:iconTint="#FFFFFF" app:iconGravity="textEnd" app:iconSize="20dp" app:iconPadding="7dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_sync"
+                style="@style/Widget.Profess0rPay.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:elevation="0dp"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:insetLeft="0dp"
+                android:insetTop="9dp"
+                android:insetRight="0dp"
+                android:insetBottom="9dp"
+                android:letterSpacing="0"
+                android:maxLines="1"
+                android:minWidth="80dp"
+                android:minHeight="48dp"
+                android:paddingStart="10dp"
+                android:paddingTop="0dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="0dp"
+                android:stateListAnimator="@null"
+                android:text="Sync"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                app:backgroundTint="#2563EB"
+                app:cornerRadius="14dp"
+                app:icon="@drawable/ic_home_sync"
+                app:iconGravity="textEnd"
+                app:iconPadding="7dp"
+                app:iconSize="20dp"
+                app:iconTint="#FFFFFF"
+                app:strokeWidth="0dp" />
         </LinearLayout>
-        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="12dp" android:layout_marginBottom="10dp" android:background="@color/divider"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-            <View android:id="@+id/view_connection_dot" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginEnd="8dp" android:background="@drawable/bg_status_dot"/>
-            <TextView android:id="@+id/tv_connection_status" android:layout_width="0dp" android:layout_height="32dp" android:layout_weight="1" android:gravity="center_vertical" android:text="Connecting…" android:textSize="12.5sp" android:textColor="#334155" android:fontFamily="@font/poppins_medium" android:singleLine="true" android:ellipsize="end" android:clickable="true" android:focusable="true" android:background="@android:color/transparent"/>
-            <TextView android:id="@+id/btn_sync_history" android:layout_width="wrap_content" android:layout_height="28dp" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="History ›" android:textSize="11.5sp" android:textColor="@color/primary" android:fontFamily="@font/poppins_semibold" android:clickable="true" android:focusable="true" android:background="@drawable/bg_history_pill"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/divider" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <View
+                android:id="@+id/view_connection_dot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_status_dot" />
+
+            <TextView
+                android:id="@+id/tv_connection_status"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:clickable="true"
+                android:ellipsize="end"
+                android:focusable="true"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center_vertical"
+                android:singleLine="true"
+                android:text="Connecting…"
+                android:textColor="#334155"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:id="@+id/btn_sync_history"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_history_pill"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="History ›"
+                android:textColor="@color/primary"
+                android:textSize="11.5sp" />
         </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-            <TextView android:id="@+id/tv_last_sync" android:layout_width="0dp" android:layout_height="wrap_content" android:visibility="gone" android:layout_weight="1" android:text="No recent sync" android:textSize="11sp" android:textColor="@color/text_secondary" android:fontFamily="@font/poppins_medium"/>
-            <TextView android:id="@+id/btn_phone_setup" android:layout_width="wrap_content" android:layout_height="32dp" android:gravity="center" android:paddingStart="10dp" android:text="Review setup ›" android:textSize="11sp" android:textColor="@color/primary" android:fontFamily="@font/poppins_medium" android:visibility="gone" android:clickable="true" android:focusable="true"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tv_last_sync"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppins_regular"
+                android:text="No recent sync"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/btn_phone_setup"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:text="Review setup ›"
+                android:textColor="@color/primary"
+                android:textSize="11sp"
+                android:visibility="gone" />
         </LinearLayout>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btn_run_service" style="@style/Widget.Profess0rPay.Button" android:layout_width="match_parent" android:layout_height="44dp" android:text="▶ Run Sync Service" android:textSize="14sp" android:fontFamily="@font/poppins_semibold" android:textColor="#FFFFFF" app:backgroundTint="#059669" app:cornerRadius="12dp" android:layout_marginTop="10dp" android:visibility="gone"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/btn_reconnect" style="@style/Widget.Profess0rPay.Button" android:layout_width="match_parent" android:layout_height="44dp" android:text="Reconnect website" android:layout_marginTop="10dp" android:visibility="gone"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_run_service"
+            style="@style/Widget.Profess0rPay.Button"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/poppins_semibold"
+            android:text="▶ Run Sync Service"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:visibility="gone"
+            app:backgroundTint="#059669"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_reconnect"
+            style="@style/Widget.Profess0rPay.Button"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:text="Reconnect website"
+            android:visibility="gone" />
     </LinearLayout>
+
+    <!-- App update banner -->
+    <LinearLayout
+        android:id="@+id/card_update_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_update_banner"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="10dp"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_update_icon_circle">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_update_arrow" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_update_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins_semibold"
+                android:maxLines="1"
+                android:text="New version v2.0.1"
+                android:textColor="#0F172A"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tv_update_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins_regular"
+                android:maxLines="1"
+                android:text="Ready to install"
+                android:textColor="#475569"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_update_now"
+            style="@style/Widget.Profess0rPay.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:elevation="0dp"
+            android:fontFamily="@font/poppins_semibold"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:letterSpacing="0"
+            android:minWidth="0dp"
+            android:minHeight="34dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:stateListAnimator="@null"
+            android:text="Update"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            app:backgroundTint="#2563EB"
+            app:cornerRadius="12dp"
+            app:strokeWidth="0dp" />
+
+        <TextView
+            android:id="@+id/btn_update_later"
+            android:layout_width="28dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="4dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="#64748B"
+            android:textSize="13sp" />
+    </LinearLayout>
+
     <include layout="@layout/home_payment_summary" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="10dp" android:text="@string/payment_sync_messages" android:textSize="16sp" android:textColor="@color/text_primary" android:fontFamily="@font/poppins_semibold"/>
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="4dp" android:background="@drawable/home_tab_container">
-<LinearLayout android:id="@+id/tab_pending" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:orientation="horizontal" android:gravity="center" android:background="@drawable/home_tab_background" android:clickable="true" android:focusable="true">
- <TextView android:id="@+id/label_pending" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="All" android:gravity="center" android:singleLine="true" android:textSize="11sp" android:fontFamily="@font/poppins_semibold" android:textColor="@color/home_tab_text" android:duplicateParentState="true"/>
- <TextView android:id="@+id/count_pending" android:layout_width="wrap_content" android:layout_height="18dp" android:minWidth="18dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:layout_marginStart="4dp" android:gravity="center" android:text="0" android:textSize="9.5sp" android:fontFamily="@font/poppins_semibold" android:textColor="@color/home_tab_text" android:background="@drawable/home_count_badge" android:duplicateParentState="true"/>
-</LinearLayout>
-<LinearLayout android:id="@+id/tab_stored" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:orientation="horizontal" android:gravity="center" android:background="@drawable/home_tab_background" android:clickable="true" android:focusable="true">
- <TextView android:id="@+id/label_stored" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pending" android:singleLine="true" android:textSize="11sp" android:fontFamily="@font/poppins_semibold" android:textColor="@color/home_tab_text" android:duplicateParentState="true"/>
- <TextView android:id="@+id/count_stored" android:layout_width="wrap_content" android:layout_height="18dp" android:minWidth="18dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:layout_marginStart="4dp" android:gravity="center" android:text="0" android:textSize="9.5sp" android:fontFamily="@font/poppins_semibold" android:textColor="@color/home_tab_text" android:background="@drawable/home_count_badge" android:duplicateParentState="true"/>
-</LinearLayout>
-<LinearLayout android:id="@+id/tab_used" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:orientation="horizontal" android:gravity="center" android:background="@drawable/home_tab_background" android:clickable="true" android:focusable="true">
- <TextView android:id="@+id/label_used" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Synced" android:singleLine="true" android:textSize="11sp" android:fontFamily="@font/poppins_semibold" android:textColor="@color/home_tab_text" android:duplicateParentState="true"/>
- <TextView android:id="@+id/count_used" android:layout_width="wrap_content" android:layout_height="18dp" android:minWidth="18dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:layout_marginStart="4dp" android:gravity="center" android:text="0" android:textSize="9.5sp" android:fontFamily="@font/poppins_semibold" android:textColor="@color/home_tab_text" android:background="@drawable/home_count_badge" android:duplicateParentState="true"/>
-</LinearLayout>
-<LinearLayout android:id="@+id/tab_error" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:layout_marginStart="1dp" android:layout_marginEnd="1dp" android:orientation="horizontal" android:gravity="center" android:background="@drawable/home_tab_background" android:clickable="true" android:focusable="true">
- <TextView android:id="@+id/label_error" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Failed" android:singleLine="true" android:textSize="11sp" android:fontFamily="@font/poppins_semibold" android:textColor="@color/home_tab_text" android:duplicateParentState="true"/>
- <TextView android:id="@+id/count_error" android:layout_width="wrap_content" android:layout_height="18dp" android:minWidth="18dp" android:paddingStart="4dp" android:paddingEnd="4dp" android:layout_marginStart="4dp" android:gravity="center" android:text="0" android:textSize="9.5sp" android:fontFamily="@font/poppins_semibold" android:textColor="@color/home_tab_text" android:background="@drawable/home_count_badge" android:duplicateParentState="true"/>
-</LinearLayout>
-</LinearLayout>
-    <com.profess0rpay.companion.view.MessageSwipeLayout android:id="@+id/swipe_refresh" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="10dp">
-        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
-            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_transactions" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingBottom="12dp"/>
-            <LinearLayout android:id="@+id/layout_empty" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:visibility="gone">
-                <ImageView android:layout_width="72dp" android:layout_height="72dp" android:src="@drawable/ic_empty_box" android:importantForAccessibility="no"/>
-                <TextView android:id="@+id/tv_empty_msg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="No messages yet" android:gravity="center" android:textSize="13sp" android:textColor="@color/text_secondary" android:fontFamily="@font/poppins_medium"/>
+
+    <!-- Section title + Retry all -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins_semibold"
+            android:text="@string/payment_sync_messages"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/btn_retry_all_failed"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_history_pill"
+            android:backgroundTint="#FEF2F2"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/poppins_semibold"
+            android:gravity="center"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="Retry all"
+            android:textColor="#DC2626"
+            android:textSize="11.5sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Search (hidden until there is at least one message) -->
+    <LinearLayout
+        android:id="@+id/home_search_box"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_search_input"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="8dp"
+        android:visibility="gone">
+
+        <EditText
+            android:id="@+id/et_home_search"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:fontFamily="@font/poppins_regular"
+            android:hint="Search TrxID, sender, or amount…"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:singleLine="true"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/btn_clear_home_search"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="@color/text_secondary"
+            android:textSize="12.5sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Tabs -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/home_tab_container"
+        android:orientation="horizontal"
+        android:padding="4dp">
+
+        <LinearLayout
+            android:id="@+id/tab_pending"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="1dp"
+            android:layout_marginEnd="1dp"
+            android:layout_weight="1"
+            android:background="@drawable/home_tab_background"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/label_pending"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:duplicateParentState="true"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="All"
+                android:textColor="@color/home_tab_text"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/count_pending"
+                android:layout_width="wrap_content"
+                android:layout_height="18dp"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/home_count_badge"
+                android:duplicateParentState="true"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:minWidth="18dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:text="0"
+                android:textColor="@color/home_tab_text"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tab_stored"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="1dp"
+            android:layout_marginEnd="1dp"
+            android:layout_weight="1"
+            android:background="@drawable/home_tab_background"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/label_stored"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:duplicateParentState="true"
+                android:fontFamily="@font/poppins_semibold"
+                android:singleLine="true"
+                android:text="Pending"
+                android:textColor="@color/home_tab_text"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/count_stored"
+                android:layout_width="wrap_content"
+                android:layout_height="18dp"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/home_count_badge"
+                android:duplicateParentState="true"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:minWidth="18dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:text="0"
+                android:textColor="@color/home_tab_text"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tab_used"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="1dp"
+            android:layout_marginEnd="1dp"
+            android:layout_weight="1"
+            android:background="@drawable/home_tab_background"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/label_used"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:duplicateParentState="true"
+                android:fontFamily="@font/poppins_semibold"
+                android:singleLine="true"
+                android:text="Synced"
+                android:textColor="@color/home_tab_text"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/count_used"
+                android:layout_width="wrap_content"
+                android:layout_height="18dp"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/home_count_badge"
+                android:duplicateParentState="true"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:minWidth="18dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:text="0"
+                android:textColor="@color/home_tab_text"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tab_error"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="1dp"
+            android:layout_marginEnd="1dp"
+            android:layout_weight="1"
+            android:background="@drawable/home_tab_background"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/label_error"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:duplicateParentState="true"
+                android:fontFamily="@font/poppins_semibold"
+                android:singleLine="true"
+                android:text="Failed"
+                android:textColor="@color/home_tab_text"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/count_error"
+                android:layout_width="wrap_content"
+                android:layout_height="18dp"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/home_count_badge"
+                android:duplicateParentState="true"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:minWidth="18dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:text="0"
+                android:textColor="@color/home_tab_text"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Message list / skeleton / empty state -->
+    <com.profess0rpay.companion.view.MessageSwipeLayout
+        android:id="@+id/swipe_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_transactions"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="12dp" />
+
+            <LinearLayout
+                android:id="@+id/layout_skeleton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <include layout="@layout/item_skeleton" />
+
+                <include layout="@layout/item_skeleton" />
+
+                <include layout="@layout/item_skeleton" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layout_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="top|center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="4dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/ref_card"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_empty_box" />
+
+                    <TextView
+                        android:id="@+id/tv_empty_msg"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:gravity="center"
+                        android:text="No messages yet"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tv_empty_hint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:text="Keep payment sync ON. New wallet SMS will appear here automatically. Pull down to refresh."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+                </LinearLayout>
             </LinearLayout>
         </FrameLayout>
     </com.profess0rpay.companion.view.MessageSwipeLayout>

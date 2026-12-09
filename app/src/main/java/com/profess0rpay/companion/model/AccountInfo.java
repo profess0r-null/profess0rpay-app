@@ -6,6 +6,7 @@ import java.util.List;
 public class AccountInfo {
     private String fullName;
     private String email;
+    private String brandLogo;
     private int storedCount;
     private int usedCount;
     private int errorCount;
@@ -18,6 +19,9 @@ public class AccountInfo {
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
+
+    public String getBrandLogo() { return brandLogo; }
+    public void setBrandLogo(String brandLogo) { this.brandLogo = brandLogo; }
 
     public int getStoredCount() { return storedCount; }
     public void setStoredCount(int storedCount) { this.storedCount = storedCount; }

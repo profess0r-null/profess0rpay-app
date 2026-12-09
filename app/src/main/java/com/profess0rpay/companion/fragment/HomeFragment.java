@@ -38,6 +38,18 @@ public class HomeFragment extends Fragment {
     private RecyclerView rvTransactions;
     private LinearLayout layoutEmpty;
     private TextView tvEmptyMsg;
+    private android.widget.EditText etHomeSearch;
+    private View btnClearSearch;
+    private View btnRetryAllFailed;
+    private String searchQuery = "";
+    private MaterialButton syncButton;
+    private TextView tvAvatar, tvEmptyHint;
+    private android.widget.ImageView ivAvatarLogo;
+    private View searchBox, skeleton;
+    private String loadedLogoUrl = "";
+    private android.animation.ObjectAnimator skeletonAnim;
+    private boolean firstLoadDone;
+    private final Runnable syncResetRunnable = () -> { if (syncButton != null) { syncButton.setEnabled(true); syncButton.setText("Sync"); } };
 
     private TransactionAdapter adapter;
     private PrefManager prefManager;
@@ -66,6 +78,11 @@ public class HomeFragment extends Fragment {
         tvGreeting = view.findViewById(R.id.tv_greeting);
         tvShopName = view.findViewById(R.id.tv_shop_name);
         MaterialButton btnSync = view.findViewById(R.id.btn_sync);
+        syncButton = btnSync;
+        tvAvatar = view.findViewById(R.id.tv_avatar);
+        ivAvatarLogo = view.findViewById(R.id.iv_avatar_logo);
+        searchBox = view.findViewById(R.id.home_search_box);
+        skeleton = view.findViewById(R.id.layout_skeleton);
 
         tabPending = view.findViewById(R.id.tab_pending);
         tabStored = view.findViewById(R.id.tab_stored);
@@ -92,6 +109,44 @@ public class HomeFragment extends Fragment {
         rvTransactions = view.findViewById(R.id.rv_transactions);
         layoutEmpty = view.findViewById(R.id.layout_empty);
         tvEmptyMsg = view.findViewById(R.id.tv_empty_msg);
+        tvEmptyHint = view.findViewById(R.id.tv_empty_hint);
+        etHomeSearch = view.findViewById(R.id.et_home_search);
+        btnClearSearch = view.findViewById(R.id.btn_clear_home_search);
+        btnRetryAllFailed = view.findViewById(R.id.btn_retry_all_failed);
+
+        if (etHomeSearch != null) {
+            etHomeSearch.addTextChangedListener(new android.text.TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    searchQuery = s == null ? "" : s.toString().trim().toLowerCase(java.util.Locale.US);
+                    if (btnClearSearch != null) btnClearSearch.setVisibility(searchQuery.isEmpty() ? View.GONE : View.VISIBLE);
+                    displayCategoryData();
+                }
+                @Override public void afterTextChanged(android.text.Editable s) {}
+            });
+        }
+        if (btnClearSearch != null) {
+            btnClearSearch.setOnClickListener(v -> {
+                if (etHomeSearch != null) etHomeSearch.setText("");
+            });
+        }
+        if (btnRetryAllFailed != null) {
+            btnRetryAllFailed.setOnClickListener(v -> {
+                android.content.Context app = requireContext().getApplicationContext();
+                String owner = com.profess0rpay.companion.sync.SyncState.owner(prefManager);
+                com.profess0rpay.companion.sync.Outbox.IO.execute(() -> {
+                    try (com.profess0rpay.companion.sync.Outbox db = new com.profess0rpay.companion.sync.Outbox(app)) {
+                        db.retryFailed(owner);
+                    } catch (RuntimeException ignored) { }
+                    statusHandler.post(() -> {
+                        if (!isAdded()) return;
+                        com.profess0rpay.companion.sync.SyncScheduler.kick(requireContext(), true);
+                        com.profess0rpay.companion.util.UiFeedback.show(requireContext(), "Retrying all failed messages…");
+                        updateSyncStatus();
+                    });
+                });
+            });
+        }
 
         rvTransactions.setLayoutManager(new LinearLayoutManager(requireContext()));
         adapter = new TransactionAdapter();
@@ -118,6 +173,7 @@ public class HomeFragment extends Fragment {
         }
 
         btnSync.setOnClickListener(v -> {
+            setSyncing(true);
             if (!prefManager.isServiceEnabled()) {
                 prefManager.setServiceEnabled(true);
                 com.profess0rpay.companion.sync.SyncScheduler.start(requireContext());
@@ -152,7 +208,43 @@ public class HomeFragment extends Fragment {
                     .setNegativeButton("Close", null).show();
         });
         refreshData();
+        checkAppUpdate(view);
         return view;
+    }
+
+    private void checkAppUpdate(View root) {
+        View banner = root.findViewById(R.id.card_update_banner);
+        TextView tvTitle = root.findViewById(R.id.tv_update_title);
+        TextView tvSub = root.findViewById(R.id.tv_update_sub);
+        View btnLater = root.findViewById(R.id.btn_update_later);
+        View btnDownload = root.findViewById(R.id.btn_update_now);
+        if (banner == null || getContext() == null) return;
+
+        com.profess0rpay.companion.util.AppUpdateManager.checkForUpdate(requireContext(), false, (info, err) -> {
+            if (!isAdded() || getActivity() == null || info == null) return;
+            if (com.profess0rpay.companion.util.AppUpdateManager.isDismissed(requireContext(), info.version)) return;
+
+            if (tvTitle != null) {
+                tvTitle.setText("New version v" + info.version);
+            }
+            if (tvSub != null) {
+                String sizeText = info.sizeBytes > 0
+                        ? String.format(java.util.Locale.US, "%.1f MB • Ready to install", info.sizeBytes / (1024.0 * 1024.0))
+                        : "Ready to install";
+                tvSub.setText(sizeText);
+            }
+            banner.setVisibility(View.VISIBLE);
+            if (btnLater != null) {
+                btnLater.setOnClickListener(v -> {
+                    com.profess0rpay.companion.util.AppUpdateManager.dismissVersion(requireContext(), info.version);
+                    banner.setVisibility(View.GONE);
+                });
+            }
+            if (btnDownload != null) {
+                btnDownload.setOnClickListener(v ->
+                        com.profess0rpay.companion.util.AppUpdateManager.showUpdateDialog(requireActivity(), info));
+            }
+        });
     }
 
     private void updateGreeting() {
@@ -169,6 +261,8 @@ public class HomeFragment extends Fragment {
         }
         tvGreeting.setText(greeting);
         tvShopName.setText(prefManager.getUserName());
+        setAvatar(prefManager.getUserName());
+        loadBrandLogo(prefManager.getBrandLogo());
     }
 
     private void selectTab(String category) {
@@ -186,6 +280,10 @@ public class HomeFragment extends Fragment {
         tabCount(countStored, "Pending", pendingCount);
         tabCount(countUsed, "Synced", syncedCount);
         tabCount(countError, "Failed", failedCount);
+        if (failedCount > 0) {
+            countError.setTextColor(Color.parseColor("#DC2626"));
+            countError.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#FEE2E2")));
+        }
     }
     private void tabCount(TextView tab, String label, int count) {
         tab.setText(count > 99 ? "99+" : Integer.toString(count));
@@ -211,14 +309,18 @@ public class HomeFragment extends Fragment {
                         refreshing = false;
                         if (isAdded() && getView() != null) {
                             swipeRefresh.setRefreshing(false);
-                            currentAccountInfo = result;
+                            currentAccountInfo = result; finishSyncUi(true);
 
                             if (result.getFullName() != null && !result.getFullName().isEmpty()) {
                                 prefManager.setUserName(result.getFullName());
-                                tvShopName.setText(result.getFullName());
+                                tvShopName.setText(result.getFullName()); setAvatar(result.getFullName());
                             }
                             if (result.getEmail() != null) {
                                 prefManager.setUserEmail(result.getEmail());
+                            }
+                            if (result.getBrandLogo() != null && !result.getBrandLogo().isEmpty()) {
+                                prefManager.setBrandLogo(result.getBrandLogo());
+                                loadBrandLogo(result.getBrandLogo());
                             }
 
                             displayCategoryData();
@@ -230,7 +332,7 @@ public class HomeFragment extends Fragment {
                         refreshing = false;
                         if (isAdded() && getView() != null) {
                             swipeRefresh.setRefreshing(false);
-                            if (isResumed() && !isHidden() && !com.profess0rpay.companion.sync.SyncState.reconnect(requireContext())) com.profess0rpay.companion.util.UiFeedback.show(requireContext(), errorMessage);
+                            finishSyncUi(false); if (isResumed() && !isHidden() && !com.profess0rpay.companion.sync.SyncState.reconnect(requireContext())) com.profess0rpay.companion.util.UiFeedback.show(requireContext(), errorMessage);
                         }
                     }
                 }
@@ -238,6 +340,23 @@ public class HomeFragment extends Fragment {
     }
 
     private void displayCategoryData() {
+        if (!firstLoadDone) {
+            showSkeleton(true);
+            rvTransactions.setVisibility(View.GONE);
+            layoutEmpty.setVisibility(View.GONE);
+            if (searchBox != null) searchBox.setVisibility(View.GONE);
+            updateTabCounts();
+            return;
+        }
+        showSkeleton(false);
+        displayCategoryDataCore();
+        boolean hasAny = !localAll.isEmpty();
+        if (searchBox != null) searchBox.setVisibility(hasAny || !searchQuery.isEmpty() ? View.VISIBLE : View.GONE);
+        boolean showHelp = layoutEmpty.getVisibility() == View.VISIBLE && "all".equals(activeCategory) && searchQuery.isEmpty() && !hasAny;
+        if (tvEmptyHint != null) tvEmptyHint.setVisibility(showHelp ? View.VISIBLE : View.GONE);
+    }
+
+    private void displayCategoryDataCore() {
         updateTabCounts();
 
         List<TransactionItem> displayList = new ArrayList<>();
@@ -253,6 +372,25 @@ public class HomeFragment extends Fragment {
         } else if ("failed".equals(activeCategory)) {
             displayList = new ArrayList<>(localFailed);
             tvEmptyMsg.setText("No failed messages");
+        }
+
+        if (btnRetryAllFailed != null) {
+            btnRetryAllFailed.setVisibility(("failed".equals(activeCategory) && !localFailed.isEmpty()) ? View.VISIBLE : View.GONE);
+        }
+
+        if (!searchQuery.isEmpty()) {
+            List<TransactionItem> filtered = new ArrayList<>();
+            for (TransactionItem item : displayList) {
+                String hay = ((item.getSender() != null ? item.getSender() : "") + " "
+                        + (item.getMessage() != null ? item.getMessage() : "") + " "
+                        + (item.getReason() != null ? item.getReason() : "") + " "
+                        + (item.getTimestamp() != null ? item.getTimestamp() : "")).toLowerCase(java.util.Locale.US);
+                if (hay.contains(searchQuery)) filtered.add(item);
+            }
+            displayList = filtered;
+            if (displayList.isEmpty()) {
+                tvEmptyMsg.setText("No messages match \"" + (etHomeSearch != null ? etHomeSearch.getText().toString().trim() : searchQuery) + "\"");
+            }
         }
 
         if (displayList.isEmpty()) {
@@ -284,7 +422,7 @@ public class HomeFragment extends Fragment {
             payments = new PendingPaymentsClient(prefManager);
         } catch (IllegalArgumentException error) {
             review.setText(R.string.payment_amount_unavailable);
-            today.setText(R.string.payment_amount_unavailable);
+            setAmount(today, R.string.payment_amount_unavailable);
             return;
         }
         payments.summary(result -> {
@@ -296,11 +434,11 @@ public class HomeFragment extends Fragment {
                     boolean listOk = listResult.optBoolean("status") || "true".equalsIgnoreCase(listResult.optString("status"));
                     if (!listOk) {
                         review.setText(R.string.payment_amount_unavailable);
-                        today.setText(R.string.payment_amount_unavailable);
+                        setAmount(today, R.string.payment_amount_unavailable);
                         return;
                     }
                     int count = listResult.optInt("pending");
-                    review.setText(String.valueOf(count));
+                    review.setText(String.valueOf(count)); applyReviewState(count);
                     view.findViewById(R.id.btn_pending_payments)
                             .setContentDescription(getString(R.string.payment_count_accessibility, count));
                     ((com.profess0rpay.companion.activity.MainActivity) requireActivity()).setPaymentBadge(count);
@@ -324,20 +462,20 @@ public class HomeFragment extends Fragment {
                         }
                     }
                     if (sums.isEmpty()) {
-                        today.setText(getString(R.string.payment_zero_today));
+                        setAmount(today, getString(R.string.payment_zero_today));
                     } else {
                         List<String> totals = new ArrayList<>();
                         for (java.util.Map.Entry<String, Double> entry : sums.entrySet()) {
                             String formatted = String.format(java.util.Locale.US, "%,.2f", entry.getValue());
                             totals.add(entry.getKey().isEmpty() ? formatted : formatted + " " + entry.getKey());
                         }
-                        today.setText(android.text.TextUtils.join("\n", totals));
+                        setAmount(today, android.text.TextUtils.join("\n", totals));
                     }
                 });
                 return;
             }
             int count = result.optInt("pending");
-            review.setText(String.valueOf(count));
+            review.setText(String.valueOf(count)); applyReviewState(count);
             view.findViewById(R.id.btn_pending_payments)
                     .setContentDescription(getString(R.string.payment_count_accessibility, count));
             ((com.profess0rpay.companion.activity.MainActivity) requireActivity()).setPaymentBadge(count);
@@ -346,10 +484,124 @@ public class HomeFragment extends Fragment {
             if (amounts != null) {
                 for (int i = 0; i < amounts.length(); i++) totals.add(amounts.optString(i));
             }
-            today.setText(totals.isEmpty() ? getString(R.string.payment_zero_today) : android.text.TextUtils.join("\n", totals));
+            setAmount(today, totals.isEmpty() ? getString(R.string.payment_zero_today) : android.text.TextUtils.join("\n", totals));
         });
     }
     @Override public void onPause() { statusHandler.removeCallbacks(statusPoll); super.onPause(); }
+
+    @Override public void onDestroyView() {
+        statusHandler.removeCallbacks(syncResetRunnable);
+        if (skeletonAnim != null) { skeletonAnim.cancel(); skeletonAnim = null; }
+        syncButton = null;
+        super.onDestroyView();
+    }
+
+    private void setSyncing(boolean on) {
+        if (syncButton == null) return;
+        statusHandler.removeCallbacks(syncResetRunnable);
+        syncButton.setEnabled(!on);
+        syncButton.setText(on ? "Syncing\u2026" : "Sync");
+    }
+
+    private void finishSyncUi(boolean ok) {
+        if (syncButton == null || syncButton.isEnabled()) return;
+        syncButton.setEnabled(true);
+        syncButton.setText(ok ? "Synced" : "Try again");
+        statusHandler.removeCallbacks(syncResetRunnable);
+        statusHandler.postDelayed(syncResetRunnable, 1500);
+    }
+
+    private void loadBrandLogo(String url) {
+        if (ivAvatarLogo == null) return;
+        if (url == null || url.trim().isEmpty()) return;
+        final String cleanUrl = url.trim();
+        if (cleanUrl.equals(loadedLogoUrl) && ivAvatarLogo.getVisibility() == View.VISIBLE) return;
+        com.profess0rpay.companion.sync.Outbox.IO.execute(() -> {
+            android.graphics.Bitmap bmp = null;
+            java.net.HttpURLConnection conn = null;
+            try {
+                conn = (java.net.HttpURLConnection) new java.net.URL(cleanUrl).openConnection();
+                conn.setConnectTimeout(6000);
+                conn.setReadTimeout(6000);
+                conn.setInstanceFollowRedirects(true);
+                if (conn.getResponseCode() == 200) {
+                    try (java.io.InputStream in = conn.getInputStream()) {
+                        bmp = android.graphics.BitmapFactory.decodeStream(in);
+                    }
+                }
+            } catch (Exception ignored) {
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+            final android.graphics.Bitmap finalBmp = bmp;
+            statusHandler.post(() -> {
+                if (!isAdded() || ivAvatarLogo == null || finalBmp == null) return;
+                loadedLogoUrl = cleanUrl;
+                ivAvatarLogo.setImageBitmap(finalBmp);
+                ivAvatarLogo.setVisibility(View.VISIBLE);
+                if (tvAvatar != null) tvAvatar.setVisibility(View.GONE);
+            });
+        });
+    }
+
+    private void setAvatar(String name) {
+        if (tvAvatar == null) return;
+        String n = name == null ? "" : name.trim();
+        tvAvatar.setText(n.isEmpty() ? "P" : n.substring(0, 1).toUpperCase(java.util.Locale.US));
+    }
+
+    private void showSkeleton(boolean show) {
+        if (skeleton == null) return;
+        skeleton.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (show) {
+            if (skeletonAnim == null) {
+                skeletonAnim = android.animation.ObjectAnimator.ofFloat(skeleton, "alpha", 1f, 0.45f);
+                skeletonAnim.setDuration(800);
+                skeletonAnim.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+                skeletonAnim.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+            }
+            if (!skeletonAnim.isStarted()) skeletonAnim.start();
+        } else if (skeletonAnim != null) {
+            skeletonAnim.cancel();
+            skeleton.setAlpha(1f);
+        }
+    }
+
+    private void applyReviewState(int count) {
+        View root = getView();
+        if (root == null) return;
+        boolean alert = count > 0;
+        TextView chip = root.findViewById(R.id.home_review_chip);
+        TextView countView = root.findViewById(R.id.home_review_count);
+        View card = root.findViewById(R.id.btn_pending_payments);
+        if (chip != null) {
+            chip.setText(alert ? "Action needed" : "All clear");
+            chip.setTextColor(Color.parseColor(alert ? "#B45309" : "#059669"));
+            chip.setBackgroundResource(alert ? R.drawable.bg_chip_warning : R.drawable.bg_chip_success);
+        }
+        if (countView != null) countView.setTextColor(Color.parseColor(alert ? "#B45309" : "#2563EB"));
+        if (card != null) card.setBackgroundResource(alert ? R.drawable.ref_card_alert : R.drawable.ref_card);
+    }
+
+    private void setAmount(TextView target, @androidx.annotation.StringRes int res) {
+        setAmount(target, getString(res));
+    }
+
+    private void setAmount(TextView target, CharSequence value) {
+        String s = String.valueOf(value);
+        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(s);
+        int start = 0;
+        for (String line : s.split("\n", -1)) {
+            int sp = line.lastIndexOf(' ');
+            if (sp > 0 && sp < line.length() - 1) {
+                int a = start + sp, b = start + line.length();
+                sb.setSpan(new android.text.style.RelativeSizeSpan(0.62f), a, b, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                sb.setSpan(new android.text.style.ForegroundColorSpan(Color.parseColor("#64748B")), a, b, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            start += line.length() + 1;
+        }
+        target.setText(sb);
+    }
     private void updateSyncStatus() {
         if (!isAdded() || getView() == null || statusLoading) return;
         statusLoading = true;
@@ -386,7 +638,7 @@ public class HomeFragment extends Fragment {
             statusHandler.post(() -> {
                 statusLoading = false;
                 if (!isAdded() || getView() == null || !owner.equals(com.profess0rpay.companion.sync.SyncState.owner(prefManager))) return;
-                localAll.clear(); localAll.addAll(allItems);
+                firstLoadDone = true; localAll.clear(); localAll.addAll(allItems);
                 localPending.clear(); localPending.addAll(pendItems);
                 localSynced.clear(); localSynced.addAll(syncItems);
                 localFailed.clear(); localFailed.addAll(failItems);

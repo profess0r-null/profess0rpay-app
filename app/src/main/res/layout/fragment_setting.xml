@@ -1,76 +1,501 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/background" android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/ref_card" android:padding="14dp">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Admin" android:textSize="17sp" android:textColor="@color/text_primary" android:fontFamily="@font/poppins_medium" android:id="@+id/tv_settings_user_name" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="admin@domain.com" android:textSize="13sp" android:textColor="@color/text_secondary" android:fontFamily="@font/poppins_medium" android:id="@+id/tv_settings_user_email" />
-        </LinearLayout>
-        <View android:layout_width="match_parent" android:layout_height="16dp" />
-        <include layout="@layout/payment_alert_settings" />
-        <View android:layout_width="match_parent" android:layout_height="12dp" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/ref_card" android:padding="14dp">
-            <TextView style="@style/PaymentUi.Label" android:text="@string/payment_sms_device" />
-            <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:orientation="horizontal" android:gravity="center_vertical">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Service Status" android:textSize="15sp" android:textColor="@color/text_primary" android:paddingEnd="8dp" />
-                <com.profess0rpay.companion.view.SmoothSwitch android:layout_width="52dp" android:layout_height="48dp" android:id="@+id/switch_service" android:thumb="@drawable/ref_switch_thumb" app:track="@drawable/ref_switch_track" app:useMaterialThemeColors="false" app:thumbTint="@null" app:trackTint="@null" android:splitTrack="false" android:switchMinWidth="44dp" android:showText="false" />
-            </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:orientation="horizontal" android:gravity="center_vertical">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="SMS Permission" android:textSize="15sp" android:textColor="@color/text_primary" android:paddingEnd="8dp" />
-                <com.profess0rpay.companion.view.SmoothSwitch android:layout_width="52dp" android:layout_height="48dp" android:id="@+id/switch_sms" android:thumb="@drawable/ref_switch_thumb" app:track="@drawable/ref_switch_track" app:useMaterialThemeColors="false" app:thumbTint="@null" app:trackTint="@null" android:splitTrack="false" android:switchMinWidth="44dp" android:showText="false" />
-            </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:orientation="horizontal" android:gravity="center_vertical">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Battery optimization permission" android:textSize="15sp" android:textColor="@color/text_primary" android:paddingEnd="8dp" />
-                <com.profess0rpay.companion.view.SmoothSwitch android:layout_width="52dp" android:layout_height="48dp" android:id="@+id/switch_battery" android:thumb="@drawable/ref_switch_thumb" app:track="@drawable/ref_switch_track" app:useMaterialThemeColors="false" app:thumbTint="@null" app:trackTint="@null" android:splitTrack="false" android:switchMinWidth="44dp" android:showText="false" />
-            </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:orientation="horizontal" android:gravity="center_vertical" android:visibility="visible">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/payment_forwarded_notifications" android:textSize="15sp" android:textColor="@color/text_primary" />
-                <com.profess0rpay.companion.view.SmoothSwitch android:layout_width="52dp" android:layout_height="48dp" android:id="@+id/switch_notification_listener" android:thumb="@drawable/ref_switch_thumb" app:track="@drawable/ref_switch_track" app:useMaterialThemeColors="false" app:thumbTint="@null" app:trackTint="@null" android:splitTrack="false" android:switchMinWidth="44dp" android:showText="false" />
-            </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:orientation="horizontal" android:gravity="center_vertical">
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="8dp">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/payment_sync_service_notification" android:textSize="15sp" android:textColor="@color/text_primary" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Show or hide in Android settings" android:textSize="12sp" android:textColor="@color/text_secondary" />
-                </LinearLayout>
-                <com.profess0rpay.companion.view.SmoothSwitch android:layout_width="52dp" android:layout_height="48dp" android:id="@+id/switch_sync_notification" android:thumb="@drawable/ref_switch_thumb" app:track="@drawable/ref_switch_track" app:useMaterialThemeColors="false" android:contentDescription="Sync notification visibility" />
-            </LinearLayout>
-        </LinearLayout>
-        <View android:layout_width="match_parent" android:layout_height="16dp" />
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/ref_card" android:paddingStart="16dp" android:paddingEnd="16dp" android:layout_marginTop="12dp">
-            <LinearLayout android:id="@+id/btn_settings_history" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="12dp" android:paddingBottom="12dp" android:background="?selectableItemBackground" android:clickable="true" android:focusable="true">
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="12dp">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sync history" android:textSize="15sp" android:textColor="@color/text_primary" android:fontFamily="@font/poppins_medium" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="View messages and retry failed syncs" android:textSize="12sp" android:textColor="@color/text_secondary" android:fontFamily="@font/poppins_regular" />
-                </LinearLayout>
-                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_chevron_right" android:importantForAccessibility="no" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/ref_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tv_settings_user_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_semibold"
+                android:text="Admin"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp" />
+
+            <TextView
+                android:id="@+id/tv_settings_user_email"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/poppins_regular"
+                android:text="admin@domain.com"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp" />
+
+        <include layout="@layout/payment_alert_settings" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/ref_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp">
+
+            <TextView
+                style="@style/PaymentUi.Label"
+                android:layout_marginBottom="4dp"
+                android:text="@string/payment_sms_device" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingEnd="8dp"
+                    android:text="Service Status"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+
+                <com.profess0rpay.companion.view.SmoothSwitch
+                    android:id="@+id/switch_service"
+                    android:layout_width="52dp"
+                    android:layout_height="48dp"
+                    android:showText="false"
+                    android:splitTrack="false"
+                    android:switchMinWidth="44dp"
+                    android:thumb="@drawable/ref_switch_thumb"
+                    app:thumbTint="@null"
+                    app:track="@drawable/ref_switch_track"
+                    app:trackTint="@null"
+                    app:useMaterialThemeColors="false" />
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider" />
-            <LinearLayout android:id="@+id/btn_settings_setup" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="12dp" android:paddingBottom="12dp" android:background="?selectableItemBackground" android:clickable="true" android:focusable="true">
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="12dp">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Phone setup" android:textSize="15sp" android:textColor="@color/text_primary" android:fontFamily="@font/poppins_medium" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Check permissions and background access" android:textSize="12sp" android:textColor="@color/text_secondary" android:fontFamily="@font/poppins_regular" />
-                </LinearLayout>
-                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_chevron_right" android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingEnd="8dp"
+                    android:text="SMS Permission"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+
+                <com.profess0rpay.companion.view.SmoothSwitch
+                    android:id="@+id/switch_sms"
+                    android:layout_width="52dp"
+                    android:layout_height="48dp"
+                    android:showText="false"
+                    android:splitTrack="false"
+                    android:switchMinWidth="44dp"
+                    android:thumb="@drawable/ref_switch_thumb"
+                    app:thumbTint="@null"
+                    app:track="@drawable/ref_switch_track"
+                    app:trackTint="@null"
+                    app:useMaterialThemeColors="false" />
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider" />
-            <LinearLayout android:id="@+id/btn_settings_reconnect" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="12dp" android:paddingBottom="12dp" android:background="?selectableItemBackground" android:clickable="true" android:focusable="true">
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="12dp">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Reconnect device" android:textSize="15sp" android:textColor="@color/text_primary" android:fontFamily="@font/poppins_medium" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Connect this phone to your portal again" android:textSize="12sp" android:textColor="@color/text_secondary" android:fontFamily="@font/poppins_regular" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingEnd="8dp"
+                    android:text="Battery optimization permission"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+
+                <com.profess0rpay.companion.view.SmoothSwitch
+                    android:id="@+id/switch_battery"
+                    android:layout_width="52dp"
+                    android:layout_height="48dp"
+                    android:showText="false"
+                    android:splitTrack="false"
+                    android:switchMinWidth="44dp"
+                    android:thumb="@drawable/ref_switch_thumb"
+                    app:thumbTint="@null"
+                    app:track="@drawable/ref_switch_track"
+                    app:trackTint="@null"
+                    app:useMaterialThemeColors="false" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="visible">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingEnd="8dp"
+                    android:text="@string/payment_forwarded_notifications"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+
+                <com.profess0rpay.companion.view.SmoothSwitch
+                    android:id="@+id/switch_notification_listener"
+                    android:layout_width="52dp"
+                    android:layout_height="48dp"
+                    android:showText="false"
+                    android:splitTrack="false"
+                    android:switchMinWidth="44dp"
+                    android:thumb="@drawable/ref_switch_thumb"
+                    app:thumbTint="@null"
+                    app:track="@drawable/ref_switch_track"
+                    app:trackTint="@null"
+                    app:useMaterialThemeColors="false" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingTop="4dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingEnd="8dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/payment_sync_service_notification"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_regular"
+                        android:text="Show or hide in Android settings"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
                 </LinearLayout>
-                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_chevron_right" android:importantForAccessibility="no" />
+
+                <com.profess0rpay.companion.view.SmoothSwitch
+                    android:id="@+id/switch_sync_notification"
+                    android:layout_width="52dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="Sync notification visibility"
+                    android:showText="false"
+                    android:splitTrack="false"
+                    android:switchMinWidth="44dp"
+                    android:thumb="@drawable/ref_switch_thumb"
+                    app:thumbTint="@null"
+                    app:track="@drawable/ref_switch_track"
+                    app:trackTint="@null"
+                    app:useMaterialThemeColors="false" />
             </LinearLayout>
         </LinearLayout>
-        <View android:layout_width="match_parent" android:layout_height="16dp" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/ref_card" android:padding="14dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:orientation="horizontal" android:gravity="center_vertical" android:id="@+id/btn_delete_sms" android:background="?selectableItemBackground" android:clickable="true" android:focusable="true">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Delete SMS Data" android:textSize="16sp" android:textColor="@color/text_primary" />
-                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_chevron_right" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/ref_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp">
+
+            <LinearLayout
+                android:id="@+id/btn_settings_history"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="66dp"
+                android:orientation="horizontal"
+                android:paddingVertical="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingEnd="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:text="Sync history"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:text="View messages and retry failed syncs"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
             </LinearLayout>
-            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider" />
-            <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:orientation="horizontal" android:gravity="center_vertical" android:id="@+id/btn_logout" android:background="?selectableItemBackground" android:clickable="true" android:focusable="true">
-                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Logout" android:textSize="16sp" android:textColor="@color/status_error" />
-                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_chevron_right" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider" />
+
+            <LinearLayout
+                android:id="@+id/btn_settings_setup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="66dp"
+                android:orientation="horizontal"
+                android:paddingVertical="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingEnd="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:text="Phone setup"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:text="Check permissions and background access"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider" />
+
+            <LinearLayout
+                android:id="@+id/btn_settings_reconnect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="66dp"
+                android:orientation="horizontal"
+                android:paddingVertical="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingEnd="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:text="Reconnect device"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:text="Connect this phone to your portal again"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider" />
+
+            <LinearLayout
+                android:id="@+id/btn_settings_updates"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="66dp"
+                android:orientation="horizontal"
+                android:paddingVertical="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingEnd="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_medium"
+                        android:text="App updates"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/tv_settings_version"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:text="Check for new version"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/ref_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp">
+
+            <LinearLayout
+                android:id="@+id/btn_delete_sms"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:background="?selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Delete SMS Data"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider" />
+
+            <LinearLayout
+                android:id="@+id/btn_logout"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:background="?selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Logout"
+                    android:textColor="@color/status_error"
+                    android:textSize="15sp" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

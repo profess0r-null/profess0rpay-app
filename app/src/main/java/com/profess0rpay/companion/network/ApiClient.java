@@ -150,6 +150,7 @@ public class ApiClient {
                             AccountInfo info = new AccountInfo();
                             info.setFullName(json.optString("fullname", "Profess0r Shop"));
                             info.setEmail(json.optString("email", "admin@domain.com"));
+                            info.setBrandLogo(json.optString("brand_logo", ""));
                             info.setStoredCount(json.optInt("stored_count", 0));
                             info.setUsedCount(json.optInt("used_count", 0));
                             info.setErrorCount(json.optInt("error_count", 0));

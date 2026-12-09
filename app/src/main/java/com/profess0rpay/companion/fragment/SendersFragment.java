@@ -27,6 +27,8 @@ import java.util.List;
 public class SendersFragment extends Fragment {
 
     private RecyclerView rvSenders;
+    private View layoutEmpty;
+    private android.widget.TextView tvSendersCount;
     private SenderAdapter adapter;
     private PrefManager prefManager;
 
@@ -37,12 +39,15 @@ public class SendersFragment extends Fragment {
 
         prefManager = new PrefManager(requireContext());
         rvSenders = view.findViewById(R.id.rv_senders);
+        layoutEmpty = view.findViewById(R.id.layout_senders_empty);
+        tvSendersCount = view.findViewById(R.id.tv_senders_count);
         ImageButton btnRefresh = view.findViewById(R.id.btn_refresh_senders);
 
         rvSenders.setLayoutManager(new LinearLayoutManager(requireContext()));
         adapter = new SenderAdapter((item, isChecked) -> {
             prefManager.setSenderActive(item.getName(), isChecked);
             item.setDescription(senderDescription(isChecked));
+            updateActiveCount();
         });
         rvSenders.setAdapter(adapter);
 
@@ -73,6 +78,20 @@ public class SendersFragment extends Fragment {
         }
 
         adapter.setData(senders);
+        if (layoutEmpty != null) {
+            layoutEmpty.setVisibility(senders.isEmpty() ? View.VISIBLE : View.GONE);
+            rvSenders.setVisibility(senders.isEmpty() ? View.GONE : View.VISIBLE);
+        }
+        updateActiveCount();
+    }
+
+    private void updateActiveCount() {
+        if (tvSendersCount == null) return;
+        int active = 0;
+        for (String name : prefManager.getAvailableSenders()) {
+            if (prefManager.isSenderActive(name)) active++;
+        }
+        tvSendersCount.setText(active + " active");
     }
 
     private String senderDescription(boolean enabled) {

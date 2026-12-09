@@ -96,6 +96,29 @@ public class SettingFragment extends Fragment {
         view.findViewById(R.id.btn_settings_history).setOnClickListener(v -> startActivity(new Intent(requireContext(), com.profess0rpay.companion.activity.SyncHistoryActivity.class)));
         view.findViewById(R.id.btn_settings_setup).setOnClickListener(v -> startActivity(new Intent(requireContext(), com.profess0rpay.companion.activity.SetupCheckActivity.class)));
         view.findViewById(R.id.btn_settings_reconnect).setOnClickListener(v -> startActivity(new Intent(requireContext(), LoginActivity.class).putExtra("reconnect", true)));
+        TextView tvVersion = view.findViewById(R.id.tv_settings_version);
+        if (tvVersion != null) {
+            tvVersion.setText("Current: v" + com.profess0rpay.companion.BuildConfig.VERSION_NAME + " • Tap to check");
+        }
+        View btnUpdates = view.findViewById(R.id.btn_settings_updates);
+        if (btnUpdates != null) {
+            btnUpdates.setOnClickListener(v -> {
+                if (tvVersion != null) tvVersion.setText("Checking GitHub Releases...");
+                com.profess0rpay.companion.util.AppUpdateManager.checkForUpdate(requireContext(), true, (info, err) -> {
+                    if (!isAdded() || getActivity() == null) return;
+                    if (tvVersion != null) {
+                        tvVersion.setText("Current: v" + com.profess0rpay.companion.BuildConfig.VERSION_NAME + " • Tap to check");
+                    }
+                    if (info != null) {
+                        com.profess0rpay.companion.util.AppUpdateManager.showUpdateDialog(requireActivity(), info);
+                    } else if (err != null && !err.isEmpty()) {
+                        com.profess0rpay.companion.util.UiFeedback.show(requireContext(), "Update check failed: " + err);
+                    } else {
+                        com.profess0rpay.companion.util.UiFeedback.show(requireContext(), "You're on the latest version (v" + com.profess0rpay.companion.BuildConfig.VERSION_NAME + ")");
+                    }
+                });
+            });
+        }
         setupSwitches();
         switchSyncNotification.setOnCheckedChangeListener((button, checked) -> {
             if (updatingSwitches) return;
@@ -194,44 +217,54 @@ public class SettingFragment extends Fragment {
 
     private boolean deletingSms;
     private void showDeleteConfirmDialog() {
-        if(deletingSms)return;
-        String[] categories={"Pending (on this phone)","Stored (website)","Used (website)","Error (website and phone)"};
-        boolean[] selected=new boolean[4];
-        AlertDialog picker=new AlertDialog.Builder(requireContext()).setTitle("Delete SMS data")
-                .setMultiChoiceItems(categories,selected,(dialog,which,checked)->selected[which]=checked)
-                .setPositiveButton("Continue",null).setNegativeButton("Cancel",null).create();
-        picker.setOnShowListener(ignored->picker.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
-            java.util.List<String> names=new java.util.ArrayList<>();String[] labels={"Pending","Stored","Used","Error"};
-            for(int i=0;i<4;i++)if(selected[i])names.add(labels[i]);
-            if(names.isEmpty()){com.profess0rpay.companion.util.UiFeedback.show(requireContext(),"Choose at least one category.");return;}
+        if (deletingSms) return;
+        View pickerView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_delete_sms, null);
+        androidx.appcompat.app.AlertDialog picker = new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                .setView(pickerView)
+                .create();
+        if (picker.getWindow() != null) {
+            picker.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+        }
+
+        android.widget.CheckBox cbPending = pickerView.findViewById(R.id.cb_del_pending);
+        android.widget.CheckBox cbSynced = pickerView.findViewById(R.id.cb_del_synced);
+        android.widget.CheckBox cbFailed = pickerView.findViewById(R.id.cb_del_failed);
+
+        pickerView.findViewById(R.id.row_del_pending).setOnClickListener(v -> cbPending.toggle());
+        pickerView.findViewById(R.id.row_del_synced).setOnClickListener(v -> cbSynced.toggle());
+        pickerView.findViewById(R.id.row_del_failed).setOnClickListener(v -> cbFailed.toggle());
+
+        pickerView.findViewById(R.id.btn_del_cancel).setOnClickListener(v -> picker.dismiss());
+        pickerView.findViewById(R.id.btn_del_continue).setOnClickListener(v -> {
+            boolean delPending = cbPending.isChecked();
+            boolean delSynced = cbSynced.isChecked();
+            boolean delFailed = cbFailed.isChecked();
+            if (!delPending && !delSynced && !delFailed) {
+                com.profess0rpay.companion.util.UiFeedback.show(requireContext(), "Choose at least one category.");
+                return;
+            }
             picker.dismiss();
-            String note="Delete "+android.text.TextUtils.join(", ",names)+" messages for this device?\n\n";
-            if(selected[1]||selected[2]||selected[3])note+="Selected Stored, Used and Error records are removed from the website too.\n\n";
-            if(selected[0])note+="Pending messages will be removed from this phone's queue. Messages already sending may still reach the website.\n\n";
-            note+="Your phone's SMS inbox is kept. This cannot be undone.";
-            new AlertDialog.Builder(requireContext()).setTitle("Delete selected messages?").setMessage(note)
-                    .setNegativeButton("Cancel",null).setPositiveButton("Delete",(dialog,which)->deleteSelectedSms(selected)).show();
-        }));picker.show();
-    }
-    private void deleteSelectedSms(boolean[] selected) {
-        if(deletingSms)return;deletingSms=true;
-        final Context app=requireContext().getApplicationContext();
-        final String base=prefManager.getBaseUrl(),admin=prefManager.getAdminPath(),token=prefManager.getToken();
-        final String owner=com.profess0rpay.companion.sync.SyncState.owner(prefManager);
-        Runnable clearLocal=()->com.profess0rpay.companion.sync.Outbox.IO.execute(()->{
-            String result;
-            try(com.profess0rpay.companion.sync.Outbox db=new com.profess0rpay.companion.sync.Outbox(app)){
-                db.clearSelected(owner,selected[0],selected[3]);result="Selected SMS data deleted.";
-            }catch(RuntimeException error){result="Could not clear phone history."+(selected[1]||selected[2]||selected[3]?" Website deletion completed.":"");}
-            final String message=result;
-            new android.os.Handler(android.os.Looper.getMainLooper()).post(()->finishSmsDeletion(message,true));
+            deleteLocalSms(delPending, delSynced, delFailed);
         });
-        if(selected[1]||selected[2]||selected[3]){
-            com.profess0rpay.companion.network.ApiClient.getInstance(app).deleteSmsData(base,admin,token,selected[1],selected[2],selected[3],new com.profess0rpay.companion.network.ApiClient.ApiCallback<Boolean>(){
-                @Override public void onSuccess(Boolean ignored){clearLocal.run();}
-                @Override public void onError(String message){finishSmsDeletion(message,false);}
-            });
-        }else clearLocal.run();
+        picker.show();
+    }
+
+    private void deleteLocalSms(boolean pending, boolean synced, boolean failed) {
+        if (deletingSms) return;
+        deletingSms = true;
+        final Context app = requireContext().getApplicationContext();
+        final String owner = com.profess0rpay.companion.sync.SyncState.owner(prefManager);
+        com.profess0rpay.companion.sync.Outbox.IO.execute(() -> {
+            String result;
+            try (com.profess0rpay.companion.sync.Outbox db = new com.profess0rpay.companion.sync.Outbox(app)) {
+                int removed = db.clearLocal(owner, pending, synced, failed);
+                result = removed > 0 ? "Cleared " + removed + " local SMS record(s)." : "No matching local SMS records found.";
+            } catch (RuntimeException error) {
+                result = "Could not clear local SMS history.";
+            }
+            final String message = result;
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> finishSmsDeletion(message, true));
+        });
     }
     private void finishSmsDeletion(String message,boolean refresh){
         deletingSms=false;if(!isAdded()||getView()==null)return;

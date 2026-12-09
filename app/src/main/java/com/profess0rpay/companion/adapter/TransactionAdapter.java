@@ -50,7 +50,7 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
     @NonNull @Override public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent,int type){return new ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_transaction,parent,false));}
     @Override public void onBindViewHolder(@NonNull ViewHolder h,int pos){
         TransactionItem item=list.get(pos);String money=amount(item.getMessage()),id=reference(item.getMessage());
-        h.sender.setText(sender(item.getSender()));h.amount.setText(money.isEmpty()?"":money);h.amount.setVisibility(money.isEmpty()?View.GONE:View.VISIBLE);h.amount.setTextSize(14.5f);
+        h.sender.setText(sender(item.getSender()));h.amount.setText(money.isEmpty()?"":money);h.amount.setVisibility(money.isEmpty()?View.GONE:View.VISIBLE);h.amount.setTextSize(15f);bindAvatar(h.avatar,sender(item.getSender()),item.getSender());
         h.reference.setText(id.isEmpty()?"No TrxID":"TrxID · "+id);h.reference.setVisibility(View.VISIBLE);
         h.message.setText(safe(item.getMessage()).replaceAll("\\s+"," ").trim());h.sim.setText(sim(item.getSimSlot())+" ·");h.time.setText(time(item.getTimestamp()));h.status.setText(label(item));
         int text=Color.parseColor("#8C6500"),background=Color.parseColor("#FFF5D9");String state=state(item);
@@ -59,6 +59,18 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         else if(state.equals("error")||state.equals("failed")){text=Color.parseColor("#C64758");background=Color.parseColor("#FFF0F2");}
         GradientDrawable badge=new GradientDrawable();badge.setColor(background);badge.setCornerRadius(FeatureUi.dp(h.itemView.getContext(),9));h.status.setBackground(badge);h.status.setTextColor(text);
         h.itemView.setOnClickListener(v->details(v.getContext(),item));
+    }
+    private static void bindAvatar(TextView avatar,String display,String raw){
+        String key=(safe(raw)+" "+safe(display)).toLowerCase(Locale.ROOT);
+        int fg=Color.parseColor("#2563EB"),bg=Color.parseColor("#EFF6FF");
+        if(key.contains("bkash")){fg=Color.parseColor("#E2136E");bg=Color.parseColor("#FDE7F1");}
+        else if(key.contains("nagad")){fg=Color.parseColor("#E8730C");bg=Color.parseColor("#FEF1E1");}
+        else if(key.contains("rocket")){fg=Color.parseColor("#8C3494");bg=Color.parseColor("#F3E8F6");}
+        else if(key.contains("upay")){fg=Color.parseColor("#B07D00");bg=Color.parseColor("#FFF6DA");}
+        String name=safe(display).trim();
+        avatar.setText(name.isEmpty()?"P":name.substring(0,1).toUpperCase(Locale.ROOT));
+        avatar.setTextColor(fg);
+        GradientDrawable circle=new GradientDrawable();circle.setShape(GradientDrawable.OVAL);circle.setColor(bg);avatar.setBackground(circle);
     }
     private void details(Context c,TransactionItem item){
         BottomSheetDialog dialog=new BottomSheetDialog(c);
@@ -106,7 +118,7 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
     private void copy(Context c,String title,String text){ClipboardManager clipboard=(ClipboardManager)c.getSystemService(Context.CLIPBOARD_SERVICE);if(clipboard!=null){clipboard.setPrimaryClip(ClipData.newPlainText(title,text));if(android.os.Build.VERSION.SDK_INT<33)UiFeedback.show(c,"Copied");}}
     @Override public int getItemCount(){return list.size();}
     static class ViewHolder extends RecyclerView.ViewHolder{
-        TextView sender,status,amount,reference,message,sim,time;
-        ViewHolder(View v){super(v);sender=v.findViewById(R.id.tv_item_sender);status=v.findViewById(R.id.tv_item_status_badge);amount=v.findViewById(R.id.tv_item_amount);reference=v.findViewById(R.id.tv_item_reference);message=v.findViewById(R.id.tv_item_message);sim=v.findViewById(R.id.tv_item_sim);time=v.findViewById(R.id.tv_item_time);}
+        TextView sender,status,amount,reference,message,sim,time,avatar;
+        ViewHolder(View v){super(v);sender=v.findViewById(R.id.tv_item_sender);status=v.findViewById(R.id.tv_item_status_badge);amount=v.findViewById(R.id.tv_item_amount);reference=v.findViewById(R.id.tv_item_reference);message=v.findViewById(R.id.tv_item_message);sim=v.findViewById(R.id.tv_item_sim);time=v.findViewById(R.id.tv_item_time);avatar=v.findViewById(R.id.tv_item_avatar);}
     }
 }

@@ -83,7 +83,7 @@ public class DonutChartView extends View {
 
         int total = storedCount + usedCount + errorCount;
         if (total == 0) {
-            canvas.drawArc(rectF, -89f, 118f, false, paintStored); canvas.drawArc(rectF, 31f, 118f, false, paintError); canvas.drawArc(rectF, 151f, 118f, false, paintUsed);
+            canvas.drawArc(rectF, 0f, 360f, false, paintEmpty);
             return;
         }
 

@@ -106,11 +106,81 @@ public final class PendingPaymentsActivity extends AppCompatActivity {
         setText(R.id.payment_detail_sender, payment.optString("sender"));
         setText(R.id.payment_detail_trx, payment.optString("trx_id"));
         setText(R.id.payment_detail_time, payment.optString("date"));
+        renderCustomerSection();
         String sms = payment.optString("sms");
         findViewById(R.id.payment_detail_sms_card).setVisibility(sms.isEmpty() ? View.GONE : View.VISIBLE);
         setText(R.id.payment_detail_sms, sms);
         feedback.setVisibility(View.GONE);
         content.setVisibility(View.VISIBLE);
+    }
+
+    private void renderCustomerSection() {
+        String name = cleanField(payment.optString("customer_name", ""));
+        String email = cleanField(payment.optString("customer_email", ""));
+        String phone = cleanField(payment.optString("customer_phone", ""));
+        String source = cleanField(payment.optString("source", ""));
+
+        boolean hasName = !name.isEmpty();
+        boolean hasEmail = !email.isEmpty();
+        boolean hasPhone = !phone.isEmpty();
+        boolean hasSource = !source.isEmpty();
+        boolean hasAny = hasName || hasEmail || hasPhone || hasSource;
+
+        View card = findViewById(R.id.payment_detail_customer_card);
+        if (card == null) return;
+        card.setVisibility(hasAny ? View.VISIBLE : View.GONE);
+        if (!hasAny) return;
+
+        findViewById(R.id.row_customer_name).setVisibility(hasName ? View.VISIBLE : View.GONE);
+        if (hasName) setText(R.id.payment_detail_customer_name, name);
+
+        findViewById(R.id.div_customer_email).setVisibility(hasName && hasEmail ? View.VISIBLE : View.GONE);
+        findViewById(R.id.row_customer_email).setVisibility(hasEmail ? View.VISIBLE : View.GONE);
+        if (hasEmail) {
+            setText(R.id.payment_detail_customer_email, email);
+            View btnCopyEmail = findViewById(R.id.btn_copy_customer_email);
+            if (btnCopyEmail != null) {
+                btnCopyEmail.setOnClickListener(v -> copyToClipboard("Customer Email", email, "Email copied"));
+            }
+        }
+
+        boolean prevBeforePhone = hasName || hasEmail;
+        findViewById(R.id.div_customer_phone).setVisibility(prevBeforePhone && hasPhone ? View.VISIBLE : View.GONE);
+        findViewById(R.id.row_customer_phone).setVisibility(hasPhone ? View.VISIBLE : View.GONE);
+        if (hasPhone) {
+            setText(R.id.payment_detail_customer_phone, phone);
+            View btnCopyPhone = findViewById(R.id.btn_copy_customer_phone);
+            if (btnCopyPhone != null) {
+                btnCopyPhone.setOnClickListener(v -> copyToClipboard("Customer Phone", phone, "Phone copied"));
+            }
+            View btnCallPhone = findViewById(R.id.btn_call_customer_phone);
+            if (btnCallPhone != null) {
+                btnCallPhone.setOnClickListener(v -> {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_DIAL, android.net.Uri.parse("tel:" + android.net.Uri.encode(phone))));
+                    } catch (RuntimeException ignored) { }
+                });
+            }
+        }
+
+        boolean prevBeforeSource = prevBeforePhone || hasPhone;
+        findViewById(R.id.div_customer_source).setVisibility(prevBeforeSource && hasSource ? View.VISIBLE : View.GONE);
+        findViewById(R.id.row_customer_source).setVisibility(hasSource ? View.VISIBLE : View.GONE);
+        if (hasSource) setText(R.id.payment_detail_source, source);
+    }
+
+    private void copyToClipboard(String label, String text, String feedbackMsg) {
+        android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        if (cm != null) {
+            cm.setPrimaryClip(android.content.ClipData.newPlainText(label, text));
+            Snackbar.make(findViewById(R.id.payment_detail_root), feedbackMsg, Snackbar.LENGTH_SHORT).show();
+        }
+    }
+
+    private static String cleanField(String v) {
+        if (v == null) return "";
+        String t = v.trim();
+        return ("—".equals(t) || "--".equals(t) || "null".equalsIgnoreCase(t)) ? "" : t;
     }
 
     private void setText(int id, String value) {
@@ -169,11 +239,17 @@ public final class PendingPaymentsActivity extends AppCompatActivity {
         amountGateway.setText((!gw.isEmpty() && !"—".equals(gw) && !"--".equals(gw)) ? (amt + " • " + gw) : amt);
 
         String trx = payment.optString("trx_id", "").trim();
+        String cName = cleanField(payment.optString("customer_name", ""));
+        String line2;
         if (!trx.isEmpty() && !"—".equals(trx) && !"--".equals(trx)) {
-            trxRef.setText("TrxID: " + trx);
+            line2 = "TrxID: " + trx;
         } else {
-            trxRef.setText("Ref: " + reference);
+            line2 = "Ref: " + reference;
         }
+        if (!cName.isEmpty()) {
+            line2 = cName + " • " + line2;
+        }
+        trxRef.setText(line2);
 
         cancelBtn.setOnClickListener(v -> dialog.dismiss());
         actionBtn.setOnClickListener(v -> {

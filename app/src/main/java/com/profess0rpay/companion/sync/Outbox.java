@@ -213,9 +213,16 @@ public class Outbox extends SQLiteOpenHelper {
     }
 
     public int clearSelected(String owner, boolean pending, boolean failed) {
-        if (!pending && !failed) return 0;
-        String states = pending && failed ? "('pending','needs_sim','failed')" : pending ? "('pending','needs_sim')" : "('failed')";
-        return getWritableDatabase().delete("outbox", "owner=? AND state IN " + states, new String[]{owner});
+        return clearLocal(owner, pending, false, failed);
+    }
+
+    public int clearLocal(String owner, boolean pending, boolean sent, boolean failed) {
+        List<String> states = new ArrayList<>();
+        if (pending) { states.add("'pending'"); states.add("'needs_sim'"); }
+        if (sent) states.add("'sent'");
+        if (failed) states.add("'failed'");
+        if (states.isEmpty()) return 0;
+        return getWritableDatabase().delete("outbox", "owner=? AND state IN (" + android.text.TextUtils.join(",", states) + ")", new String[]{owner});
     }
 
     public void clearCompleted(String owner) {

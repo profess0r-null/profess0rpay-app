@@ -174,6 +174,14 @@ public class PrefManager {
         prefs.edit().putString(KEY_USER_EMAIL, email).apply();
     }
 
+    public String getBrandLogo() {
+        return prefs.getString("brand_logo_url", "");
+    }
+
+    public void setBrandLogo(String url) {
+        prefs.edit().putString("brand_logo_url", url == null ? "" : url.trim()).apply();
+    }
+
     public boolean isServiceEnabled() {
         return prefs.getBoolean(KEY_SERVICE_ENABLED, true);
     }
