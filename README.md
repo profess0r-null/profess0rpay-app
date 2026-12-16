@@ -31,7 +31,8 @@
   <a href="#-supported-mfs--bank-senders">Supported Senders</a> &bull;
   <a href="#-installation-android-13--16">Installation</a> &bull;
   <a href="#-building-from-source">Build from Source</a> &bull;
-  <a href="PRIVACY_POLICY.md">Privacy Policy</a>
+  <a href="PRIVACY_POLICY.md">Privacy Policy</a> &bull;
+  <a href="SECURITY.md">Security</a>
 </p>
 
 </div>
@@ -43,24 +44,34 @@
 **Profess0rPay Companion** connects your Android device directly to your own self-hosted [Profess0rPay](https://github.com/profess0r-null/profess0rpay) portal. When a customer pays via **bKash, Nagad, Rocket, Upay, PathaoPay, BanglaQR, or Bangladeshi Banks**, the app detects the official confirmation SMS and syncs it straight to your server over HTTPS to auto-verify the order in real time.
 
 > [!IMPORTANT]
-> **100% Self-Hosted & Privacy-First:** This app communicates **exclusively** with your own Profess0rPay server. Personal SMS, OTP codes, contacts, and outgoing messages are strictly ignored — never read, stored, or uploaded anywhere.
+> **100% Free, Self-Hosted & Privacy-First:** This app communicates **exclusively** with your own Profess0rPay server. Personal SMS, OTP codes, contacts, and outgoing messages are strictly ignored — never read, stored, or uploaded anywhere. **Never pay anyone for Profess0rPay** — official signed APKs are always **100% free** in [GitHub Releases](https://github.com/profess0r-null/profess0rpay-app/releases/latest).
+
+> [!NOTE]
+> **Open-Core Transparency &amp; Source Access:** All privacy-critical SMS filtering, parsing, and HTTPS sync core source code remains open-source in this repository for public auditing. Newer release source code (`v2.0.3+`) is maintained privately solely to prevent fraudulent actors from rebranding and selling modified copies of this free app. If you are a developer, merchant, or security researcher who would like to inspect the latest `v2.0.3+` source code for legitimate testing or auditing purposes, email **`profess0r.null.xyz@gmail.com`** — access will be provided after a quick verification.
 
 ---
 
 ## 📱 App Demo
 
-### Payment Alert & Review
-A real-time MFS/Bank payment notification flows straight into the **Payments** list, where you can inspect details and approve or reject held payments in one tap.
+### Home Sync, AMOLED Dark Mode & 22 Senders
+Instant SMS sync dashboard in both **Light** and **Pitch-Black AMOLED Dark Mode**, plus 22 built-in MFS & Bank senders with official logos.
 
 <p align="center">
-  <img src="docs/demo/payment-review.png" alt="Payment Alert, Payments List, and Payment Details" width="100%" />
+  <img src="docs/demo/setup-and-sync.png" alt="Home Light Mode, AMOLED Dark Mode, and 22 Built-In Senders" width="100%" />
 </p>
 
-### Onboarding, Sync & Settings
-Clean onboarding, live SMS sync dashboard, and granular toggles for permissions, notifications, and battery optimization.
+### Live Payment Alerts, Pending Queue & 1-Tap Approve
+Get instant lock-screen push &amp; Telegram alerts, inspect pending payments with full customer details (1-tap copy &amp; call), and approve or reject held payments in one tap.
 
 <p align="center">
-  <img src="docs/demo/setup-and-sync.png" alt="Onboarding, Home Sync Dashboard, and Settings" width="100%" />
+  <img src="docs/demo/payment-review.png" alt="Live Payment Alerts, Pending Review Queue, and 1-Tap Approve Payment Details" width="100%" />
+</p>
+
+### 7-Day Sync Analytics, Gateway Breakdown & Notification Settings
+Track daily sync volume with a 7-day bar graph, inspect per-gateway breakdowns across MFS & banks, and control sync, notifications, SIM fallback, and test SMS tools.
+
+<p align="center">
+  <img src="docs/demo/analytics-and-settings.png" alt="7-Day Sync Analytics, Synced by Gateway Breakdown, and Notification Settings" width="100%" />
 </p>
 
 ---
@@ -70,11 +81,14 @@ Clean onboarding, live SMS sync dashboard, and granular toggles for permissions,
 | Feature | Description |
 | :--- | :--- |
 | **⚡ Real-Time HTTPS Sync** | Instant SMS & app-notification capture with an offline outbox that retries automatically when data/Wi-Fi reconnects. |
-| **📷 10-Second QR Pairing** | Scan the QR code from **Admin Panel &rarr; Devices &rarr; Connect Device** with instant confirmation audio & haptic feedback. |
+| **🌑 Pitch-Black AMOLED Dark Mode** | Switch seamlessly between **Light**, **Dark (AMOLED `#000000`)**, and **Follow system** from Settings &rarr; Appearance. |
+| **📊 7-Day Sync Graph & Breakdown** | Animated 7-day synced SMS bar chart, success-rate donut chart, and per-gateway volume breakdown. |
+| **🧪 Test SMS Simulator** | Built-in simulator with 1-tap wallet presets, inline sender autocomplete, and live server delivery feedback. |
 | **🛡️ Strict Privacy Whitelist** | Only whitelisted payment senders are processed; OTPs, passwords, personal texts, and outgoing SMS are blocked on-device. |
-| **✅ Pending Payment Review** | Receive instant alerts for manual/held payments and approve or reject them straight from the app. |
-| **🏦 21 Built-In Senders** | Pre-configured for major Bangladeshi MFS wallets and commercial banks, plus custom sender support. |
-| **🔋 Background Reliability** | Foreground service, boot receiver, and battery-optimization guidance keep sync active 24/7. |
+| **✅ Pending Payment Review** | Receive instant alerts for manual/held payments with full customer info and approve or reject in one tap. |
+| **🏦 22 Built-In Senders** | Pre-configured with official icons for major Bangladeshi MFS wallets and commercial banks (including **Janata Bank**), plus custom sender support. |
+| **🔋 24/7 Android 14–16 Survival** | `SPECIAL_USE` foreground service, `AlarmManager` self-healing restart, Dual-SIM fallback, and OEM Autostart shortcuts. |
+| **🔄 In-App Auto-Updater** | Checks GitHub Releases automatically and installs verified signed APK updates in one tap. |
 
 ---
 
@@ -106,6 +120,7 @@ Clean onboarding, live SMS sync dashboard, and granular toggles for permissions,
   <img src="https://img.shields.io/badge/Bank_Asia-1D4ED8?style=flat-square&logoColor=white" alt="Bank Asia" />
   <img src="https://img.shields.io/badge/AB_Bank-B91C1C?style=flat-square&logoColor=white" alt="AB Bank" />
   <img src="https://img.shields.io/badge/UCB_Bank-334155?style=flat-square&logoColor=white" alt="UCB Bank" />
+  <img src="https://img.shields.io/badge/Janata_Bank-00A8CC?style=flat-square&logoColor=white" alt="Janata Bank" />
 </p>
 
 > [!TIP]
@@ -148,13 +163,16 @@ cp app/google-services.json.example app/google-services.json
 ```
 
 > [!NOTE]
-> Signing keys (`keystore.properties`, `*.jks`) and `app/google-services.json` are excluded via `.gitignore` and are never included in this repository.
+> - Signing keys (`keystore.properties`, `*.jks`) and `app/google-services.json` are excluded via `.gitignore` and are never included in this repository.
+> - Need the latest `v2.0.3+` source code for legitimate testing or security review? Contact **`profess0r.null.xyz@gmail.com`** for verified access (held privately to stop unauthorized paid rebrands).
 
 ---
 
-## 🔐 Privacy, Support & License
+## 🔐 Privacy, Security, Support & License
 
 - **Privacy Policy:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
+- **Security &amp; Official APK Verification:** [SECURITY.md](SECURITY.md)
+- **Source Access Requests (Testing / Audit):** `profess0r.null.xyz@gmail.com`
 - **Main Gateway Portal:** [profess0r-null/profess0rpay](https://github.com/profess0r-null/profess0rpay)
 - **Direct Support:** [@profess0rpay_bot on Telegram](https://t.me/profess0rpay_bot)
 - **License:** [GNU AGPL-3.0](LICENSE)

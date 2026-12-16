@@ -1,6 +1,6 @@
 # Privacy Policy — Profess0rPay Companion
 
-**Effective Date:** December 5, 2026  
+**Effective Date:** December 17, 2026  
 **App Package:** `com.profess0rpay.app`
 
 Profess0rPay Companion is an open-source, self-hosted Android companion app designed to forward official payment confirmation alerts to your own Profess0rPay server. We take your privacy seriously and collect **zero** personal data on any third-party servers.
@@ -11,7 +11,7 @@ Profess0rPay Companion is an open-source, self-hosted Android companion app desi
 
 To verify customer payments automatically, the app requests the following Android permissions:
 
-- **SMS (`RECEIVE_SMS`, `READ_SMS`):** Used strictly to detect incoming payment confirmation SMS messages from **21 whitelisted official MFS and Bank senders** (e.g., bKash, Nagad, Rocket, Upay, PathaoPay, City Bank, BRAC Bank, DBBL).
+- **SMS (`RECEIVE_SMS`, `READ_SMS`):** Used strictly to detect incoming payment confirmation SMS messages from **22 whitelisted official MFS and Bank senders** (e.g., bKash, Nagad, Rocket, Upay, PathaoPay, City Bank, BRAC Bank, DBBL, Janata Bank).
 - **Camera (`CAMERA`):** Used solely to scan the pairing QR code from your Profess0rPay Admin Panel.
 - **Notifications &amp; Background Service (`POST_NOTIFICATIONS`, `FOREGROUND_SERVICE`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`):** Used to keep real-time payment syncing active when the screen is locked and alert you to pending payment reviews.
 
@@ -33,13 +33,15 @@ The developers of Profess0rPay do **not** operate a central relay server and nev
 ## 4. Local Storage &amp; Data Deletion
 
 - The app stores a local sync history queue on your device so failed syncs can retry when connectivity returns.
-- You can clear local SMS history anytime from **Settings &rarr; Delete SMS Data**.
-- Logging out (**Settings &rarr; Logout**) immediately stops the background sync service, revokes the local session, and clears saved credentials from the device.
+- You can clear local SMS history anytime from **Settings &rarr; Delete local SMS data**.
+- Logging out (**Settings &rarr; Log out**) immediately stops the background sync service, revokes the local session, and clears saved credentials from the device.
 - You may also revoke SMS or Notification permissions at any time from your Android system settings.
 
-## 5. Open-Source Transparency
+## 5. Open-Core Transparency & Source Access
 
-Profess0rPay Companion is open source so any user or security researcher can inspect every line of code to verify how permissions and data are handled.
+The core SMS filtering, sender whitelist, parsing, and direct-to-portal HTTPS sync architecture of Profess0rPay Companion is publicly available in this repository for inspection.
+
+To protect users from fraudulent actors who rebrand and resell modified copies of this free app, the latest release source code (`v2.0.3+`) is maintained privately. Any user, developer, or security researcher who wishes to review the latest source code for legitimate testing or security auditing purposes may email **`profess0r.null.xyz@gmail.com`** — access will be granted after a quick verification.
 
 ## 6. Contact
 
