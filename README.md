@@ -14,14 +14,17 @@
     <img src="https://img.shields.io/github/v/release/profess0r-null/profess0rpay-app?style=for-the-badge&logo=android&logoColor=white&color=0151F9&label=Release" alt="Latest Release" />
   </a>
   <a href="https://github.com/profess0r-null/profess0rpay-app/releases">
-    <img src="https://img.shields.io/github/downloads/profess0r-null/profess0rpay-app/total?style=for-the-badge&color=16A34A&label=Downloads" alt="Downloads" />
+    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/profess0r-null/profess0rpay-app/main/.github/badges/downloads.json&style=for-the-badge" alt="Downloads" />
   </a>
   <img src="https://img.shields.io/badge/Android-6.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=0F172A" alt="Android 6.0+" />
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-AGPL--3.0-7C3AED?style=for-the-badge" alt="AGPL-3.0 License" />
   </a>
+  <a href="https://t.me/profess0rpay">
+    <img src="https://img.shields.io/badge/Telegram-%40profess0rpay-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Official Telegram Channel" />
+  </a>
   <a href="https://t.me/profess0rpay_bot">
-    <img src="https://img.shields.io/badge/Support-%40profess0rpay__bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Support" />
+    <img src="https://img.shields.io/badge/Support-%40profess0rpay__bot-0088CC?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Support" />
   </a>
 </p>
 
