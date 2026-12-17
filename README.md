@@ -57,14 +57,14 @@
 ## 📱 App Demo
 
 ### Home Sync, AMOLED Dark Mode & 22 Senders
-Instant SMS sync dashboard in both **Light** and **Pitch-Black AMOLED Dark Mode**, plus 22 built-in MFS & Bank senders with official logos.
+Instant SMS sync dashboard in both **Light** and **Pitch-Black AMOLED Dark Mode**, plus 24 built-in MFS & Bank senders with official logos.
 
 <p align="center">
-  <img src="docs/demo/setup-and-sync.png" alt="Home Light Mode, AMOLED Dark Mode, and 22 Built-In Senders" width="100%" />
+  <img src="docs/demo/setup-and-sync.png" alt="Home Light Mode, AMOLED Dark Mode, and 24 Built-In Senders" width="100%" />
 </p>
 
 ### Live Payment Alerts, Pending Queue & 1-Tap Approve
-Get instant lock-screen push &amp; Telegram alerts, inspect pending payments with full customer details (1-tap copy &amp; call), and approve or reject held payments in one tap.
+Get instant lock-screen push &amp; Telegram alerts, inspect pending payments in the redesigned receipt-style **Payment Details** view (with inline gateway logos and 1-tap copy/call for Email, Phone, TrxID, Sender &amp; Reference), and approve or reject held payments in one tap.
 
 <p align="center">
   <img src="docs/demo/payment-review.png" alt="Live Payment Alerts, Pending Review Queue, and 1-Tap Approve Payment Details" width="100%" />
@@ -89,7 +89,7 @@ Track daily sync volume with a 7-day bar graph, inspect per-gateway breakdowns a
 | **🧪 Test SMS Simulator** | Built-in simulator with 1-tap wallet presets, inline sender autocomplete, and live server delivery feedback. |
 | **🛡️ Strict Privacy Whitelist** | Only whitelisted payment senders are processed; OTPs, passwords, personal texts, and outgoing SMS are blocked on-device. |
 | **✅ Pending Payment Review** | Receive instant alerts for manual/held payments with full customer info and approve or reject in one tap. |
-| **🏦 22 Built-In Senders** | Pre-configured with official icons for major Bangladeshi MFS wallets and commercial banks (including **Janata Bank**), plus custom sender support. |
+| **🏦 24 Built-In Senders** | Pre-configured with official icons for major Bangladeshi MFS wallets and commercial banks (including **Prime Bank**, **DGePay**, **TallyPay** &amp; **Janata Bank**), plus custom sender support. |
 | **🔋 24/7 Android 14–16 Survival** | `SPECIAL_USE` foreground service, `AlarmManager` self-healing restart, Dual-SIM fallback, and OEM Autostart shortcuts. |
 | **🔄 In-App Auto-Updater** | Checks GitHub Releases automatically and installs verified signed APK updates in one tap. |
 
@@ -109,6 +109,7 @@ Track daily sync volume with a 7-day bar graph, inspect per-gateway breakdowns a
   <img src="https://img.shields.io/badge/OK_Wallet-008C45?style=flat-square&logoColor=white" alt="OK Wallet" />
   <img src="https://img.shields.io/badge/mCash_(16259)-0B6E4F?style=flat-square&logoColor=white" alt="mCash" />
   <img src="https://img.shields.io/badge/TallyPay-0052CC?style=flat-square&logoColor=white" alt="TallyPay" />
+  <img src="https://img.shields.io/badge/DGePay-DC2626?style=flat-square&logoColor=white" alt="DGePay" />
   <img src="https://img.shields.io/badge/iPay-0EA5E9?style=flat-square&logoColor=white" alt="iPay" />
 </p>
 
@@ -124,10 +125,11 @@ Track daily sync volume with a 7-day bar graph, inspect per-gateway breakdowns a
   <img src="https://img.shields.io/badge/AB_Bank-B91C1C?style=flat-square&logoColor=white" alt="AB Bank" />
   <img src="https://img.shields.io/badge/UCB_Bank-334155?style=flat-square&logoColor=white" alt="UCB Bank" />
   <img src="https://img.shields.io/badge/Janata_Bank-00A8CC?style=flat-square&logoColor=white" alt="Janata Bank" />
+  <img src="https://img.shields.io/badge/Prime_Bank-007A3D?style=flat-square&logoColor=white" alt="Prime Bank" />
 </p>
 
 > [!TIP]
-> Missing a bank or seeing a different SMS sender format? Send a sample settlement SMS (with personal details masked) to **[@profess0rpay_bot](https://t.me/profess0rpay_bot)** and we'll add support in the next update.
+> Missing a bank or seeing a different SMS sender format? Share a sample settlement SMS (with personal details masked) in our **[@profess0rpay](https://t.me/profess0rpay)** Telegram community or send it to **[@profess0rpay_bot](https://t.me/profess0rpay_bot)** and we'll add support in the next update.
 
 ---
 
@@ -177,6 +179,7 @@ cp app/google-services.json.example app/google-services.json
 - **Security &amp; Official APK Verification:** [SECURITY.md](SECURITY.md)
 - **Source Access Requests (Testing / Audit):** `profess0r.null.xyz@gmail.com`
 - **Main Gateway Portal:** [profess0r-null/profess0rpay](https://github.com/profess0r-null/profess0rpay)
+- **Official Telegram Channel:** [@profess0rpay on Telegram](https://t.me/profess0rpay)
 - **Direct Support:** [@profess0rpay_bot on Telegram](https://t.me/profess0rpay_bot)
 - **License:** [GNU AGPL-3.0](LICENSE)
 
