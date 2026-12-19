@@ -42,19 +42,19 @@
 
 ---
 
-## âœ¨ Overview
+## ✨ Overview
 
 **Profess0rPay Companion** connects your Android device directly to your own self-hosted [Profess0rPay](https://github.com/profess0r-null/profess0rpay) portal. When a customer pays via **bKash, Nagad, Rocket, Upay, PathaoPay, BanglaQR, or Bangladeshi Banks**, the app detects the official confirmation SMS and syncs it straight to your server over HTTPS to auto-verify the order in real time.
 
 > [!IMPORTANT]
-> **100% Free, Self-Hosted & Privacy-First:** This app communicates **exclusively** with your own Profess0rPay server. Personal SMS, OTP codes, contacts, and outgoing messages are strictly ignored â€” never read, stored, or uploaded anywhere. **Never pay anyone for Profess0rPay** â€” official signed APKs are always **100% free** in [GitHub Releases](https://github.com/profess0r-null/profess0rpay-app/releases/latest).
+> **100% Free, Self-Hosted & Privacy-First:** This app communicates **exclusively** with your own Profess0rPay server. Personal SMS, OTP codes, contacts, and outgoing messages are strictly ignored — never read, stored, or uploaded anywhere. **Never pay anyone for Profess0rPay** — official signed APKs are always **100% free** in [GitHub Releases](https://github.com/profess0r-null/profess0rpay-app/releases/latest).
 
 > [!NOTE]
-> **Open-Core Transparency &amp; Source Access:** All privacy-critical SMS filtering, parsing, and HTTPS sync core source code remains open-source in this repository for public auditing. Newer release source code (`v2.0.3+`) is maintained privately solely to prevent fraudulent actors from rebranding and selling modified copies of this free app. If you are a developer, merchant, or security researcher who would like to inspect the latest `v2.0.3+` source code for legitimate testing or auditing purposes, email **`profess0r.null.xyz@gmail.com`** â€” access will be provided after a quick verification.
+> **Open-Core Transparency &amp; Source Access:** All privacy-critical SMS filtering, parsing, and HTTPS sync core source code remains open-source in this repository for public auditing. Newer release source code (`v2.0.3+`) is maintained privately solely to prevent fraudulent actors from rebranding and selling modified copies of this free app. If you are a developer, merchant, or security researcher who would like to inspect the latest `v2.0.3+` source code for legitimate testing or auditing purposes, email **`profess0r.null.xyz@gmail.com`** — access will be provided after a quick verification.
 
 ---
 
-## ðŸ“± App Demo
+## 📱 App Demo
 
 ### Home Sync, AMOLED Dark Mode & 22 Senders
 Instant SMS sync dashboard in both **Light** and **Pitch-Black AMOLED Dark Mode**, plus 24 built-in MFS & Bank senders with official logos.
@@ -79,23 +79,23 @@ Track daily sync volume with a 7-day bar graph, inspect per-gateway breakdowns a
 
 ---
 
-## ðŸš€ Key Features
+## 🚀 Key Features
 
 | Feature | Description |
 | :--- | :--- |
-| **âš¡ Real-Time HTTPS Sync** | Instant SMS & app-notification capture with an offline outbox that retries automatically when data/Wi-Fi reconnects. |
-| **ðŸŒ‘ Pitch-Black AMOLED Dark Mode** | Switch seamlessly between **Light**, **Dark (AMOLED `#000000`)**, and **Follow system** from Settings &rarr; Appearance. |
-| **ðŸ“Š 7-Day Sync Graph & Breakdown** | Animated 7-day synced SMS bar chart, success-rate donut chart, and per-gateway volume breakdown. |
-| **ðŸ§ª Test SMS Simulator** | Built-in simulator with 1-tap wallet presets, inline sender autocomplete, and live server delivery feedback. |
-| **ðŸ›¡ï¸ Strict Privacy Whitelist** | Only whitelisted payment senders are processed; OTPs, passwords, personal texts, and outgoing SMS are blocked on-device. |
-| **âœ… Pending Payment Review** | Receive instant alerts for manual/held payments with full customer info and approve or reject in one tap. |
-| **ðŸ¦ 24 Built-In Senders** | Pre-configured with official icons for major Bangladeshi MFS wallets and commercial banks (including **Prime Bank**, **DGePay**, **TallyPay** &amp; **Janata Bank**), plus custom sender support. |
-| **ðŸ”‹ 24/7 Android 14â€“16 Survival** | `SPECIAL_USE` foreground service, `AlarmManager` self-healing restart, Dual-SIM fallback, and OEM Autostart shortcuts. |
-| **ðŸ”„ In-App Auto-Updater** | Checks GitHub Releases automatically and installs verified signed APK updates in one tap. |
+| **⚡ Real-Time HTTPS Sync** | Instant SMS & app-notification capture with an offline outbox that retries automatically when data/Wi-Fi reconnects. |
+| **🌑 Pitch-Black AMOLED Dark Mode** | Switch seamlessly between **Light**, **Dark (AMOLED `#000000`)**, and **Follow system** from Settings &rarr; Appearance. |
+| **📊 7-Day Sync Graph & Breakdown** | Animated 7-day synced SMS bar chart, success-rate donut chart, and per-gateway volume breakdown. |
+| **🧪 Test SMS Simulator** | Built-in simulator with 1-tap wallet presets, inline sender autocomplete, and live server delivery feedback. |
+| **🛡️ Strict Privacy Whitelist** | Only whitelisted payment senders are processed; OTPs, passwords, personal texts, and outgoing SMS are blocked on-device. |
+| **✅ Pending Payment Review** | Receive instant alerts for manual/held payments with full customer info and approve or reject in one tap. |
+| **🏦 24 Built-In Senders** | Pre-configured with official icons for major Bangladeshi MFS wallets and commercial banks (including **Prime Bank**, **DGePay**, **TallyPay** &amp; **Janata Bank**), plus custom sender support. |
+| **🔋 24/7 Android 14–16 Survival** | `SPECIAL_USE` foreground service, `AlarmManager` self-healing restart, Dual-SIM fallback, and OEM Autostart shortcuts. |
+| **🔄 In-App Auto-Updater** | Checks GitHub Releases automatically and installs verified signed APK updates in one tap. |
 
 ---
 
-## ðŸ¦ Supported MFS & Bank Senders
+## 🏦 Supported MFS & Bank Senders
 
 #### Mobile Financial Services (MFS)
 <p>
@@ -133,14 +133,14 @@ Track daily sync volume with a 7-day bar graph, inspect per-gateway breakdowns a
 
 ---
 
-## ðŸ“² Installation (Android 13 â€“ 16)
+## 📲 Installation (Android 13 – 16)
 
 1. Download the signed APK from **[GitHub Releases](https://github.com/profess0r-null/profess0rpay-app/releases/latest)** or your **Admin Panel &rarr; Devices &rarr; Download App**.
 2. Install the APK. If **Google Play Protect** shows a sideload prompt, tap **More details &rarr; Install anyway**.
 3. Open **Admin Panel &rarr; Devices &rarr; Connect Device** and scan the QR code to pair.
 
 <details>
-<summary><strong>ðŸ”§ Permissions greyed out on Android 13 â€“ 16? (Click to expand)</strong></summary>
+<summary><strong>🔧 Permissions greyed out on Android 13 – 16? (Click to expand)</strong></summary>
 
 <br />
 
@@ -154,7 +154,7 @@ Android 13+ restricts sensitive permissions for sideloaded apps until you unlock
 
 ---
 
-## ðŸ› ï¸ Building From Source
+## 🛠️ Building From Source
 
 ### Requirements
 - **Android Studio** (JDK 17 or 21) &amp; **Android SDK 34**
@@ -173,7 +173,7 @@ cp app/google-services.json.example app/google-services.json
 
 ---
 
-## ðŸ” Privacy, Security, Support & License
+## 🔐 Privacy, Security, Support & License
 
 - **Privacy Policy:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
 - **Security &amp; Official APK Verification:** [SECURITY.md](SECURITY.md)
